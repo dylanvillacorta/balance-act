@@ -1,0 +1,125 @@
+@font-face {
+  font-family: 'Poppins';
+  src: url('../assets/fonts/Poppins-Regular.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Poppins';
+  src: url('../assets/fonts/Poppins-Bold.ttf') format('truetype');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  /* Paleta oficial (docs/diseno/README.md) */
+  --color-bg-main: #FAF6EF;
+  --color-surface-panel: #F6F3EC;
+  --color-surface-beige: #EFE9DD;
+  --color-surface-beige-2: #E3DED4;
+  --color-brand-beige: #E8DCC4;
+
+  --color-text-main: #16233F;
+  --color-text-secondary: #7B8499;
+  --color-text-inverse: #FAF6EF;
+
+  --color-primary-blue: #3054A5;
+  --color-secondary-btn: #B9C0D4;
+  --color-table-header: #25252D;
+
+  --color-coral: #E2603F;
+  --color-danger: #E43949;
+  --color-risk-bg: #F7D4CB;
+  --color-teal: #1F8A7A;
+  --color-teal-bg: #E3FFFB;
+  --color-lilac-bg: #E7E4FF;
+
+  /* Colores de áreas */
+  --color-area-studies: #16233F;
+  --color-area-friends: #E8A71C;
+  --color-area-rest: #7A6BD6;
+
+  /* Bordes y foco */
+  --color-border-soft: #E3DED4;
+  --color-border-strong: #16233F;
+  --color-focus-ring: #3054A5;
+
+  /* Tipografía */
+  --font-sans: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-size-xs: 0.75rem;
+  --font-size-sm: 0.875rem;
+  --font-size-base: 1rem;
+  --font-size-lg: 1.25rem;
+  --font-size-xl: 1.5rem;
+  --font-size-2xl: 2rem;
+  --font-size-3xl: 2.5rem;
+  --line-height-tight: 1.2;
+  --line-height-base: 1.5;
+
+  /* Radios */
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+  --radius-xl: 28px;
+  --radius-pill: 9999px;
+
+  /* Sombras */
+  --shadow-sm: 0 2px 8px rgba(22, 35, 63, 0.06);
+  --shadow-md: 0 8px 24px rgba(22, 35, 63, 0.08);
+  --shadow-lg: 0 16px 40px rgba(22, 35, 63, 0.12);
+
+  /* Espaciados */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+
+  /* Transiciones */
+  --transition-fast: 150ms ease;
+  --transition-normal: 250ms ease;
+}
+
+[data-contrast='high'] {
+  --color-bg-main: #FFFFFF;
+  --color-surface-panel: #F5F5F5;
+  --color-surface-beige: #EBEBEB;
+  --color-surface-beige-2: #D4D4D4;
+  --color-brand-beige: #E0D2B4;
+
+  --color-text-main: #0A101F;
+  --color-text-secondary: #3A4256;
+  --color-text-inverse: #FFFFFF;
+
+  --color-primary-blue: #1D3B82;
+  --color-secondary-btn: #8B95B0;
+  --color-table-header: #121217;
+
+  --color-coral: #B83A1B;
+  --color-danger: #B81424;
+  --color-risk-bg: #FAD2C8;
+  --color-teal: #115E52;
+  --color-teal-bg: #CCF7F0;
+  --color-lilac-bg: #DCD6FF;
+
+  --color-border-soft: #5C6478;
+  --color-border-strong: #0A101F;
+  --color-focus-ring: #0A101F;
+}
+
+[data-text-size='large'] {
+  --font-size-xs: 0.875rem;
+  --font-size-sm: 1rem;
+  --font-size-base: 1.1875rem;
+  --font-size-lg: 1.4375rem;
+  --font-size-xl: 1.75rem;
+  --font-size-2xl: 2.25rem;
+  --font-size-3xl: 2.875rem;
+}

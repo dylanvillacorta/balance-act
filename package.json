@@ -1,0 +1,42 @@
+{
+  "name": "balance-act",
+  "version": "0.0.0",
+  "description": "BalanceAct — Aplicación educativa para entrenar la toma de decisiones y la organización del tiempo personal",
+  "type": "module",
+  "main": "dist-electron/electron/main.js",
+  "author": "BalanceAct Team",
+  "license": "MIT",
+  "private": true,
+  "scripts": {
+    "dev": "node scripts/dev.mjs",
+    "dev:renderer": "vite",
+    "typecheck": "tsc --noEmit && tsc -p tsconfig.electron.json --noEmit",
+    "test": "vitest run",
+    "build": "tsc --noEmit && vite build && tsc -p tsconfig.electron.json && vite build -c vite.preload.config.ts && node -e \"import('fs').then(fs => fs.writeFileSync('dist-electron/package.json', JSON.stringify({type:'commonjs'})))\"",
+    "pack": "pnpm run build && electron-builder --dir",
+    "dist": "pnpm run build && electron-builder",
+    "docs:screenshots": "node scripts/capture-screenshots.mjs"
+  },
+  "dependencies": {
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "^20.14.0",
+    "@types/react": "^18.3.3",
+    "@types/react-dom": "^18.3.0",
+    "@vitejs/plugin-react": "^4.3.1",
+    "electron": "^31.0.0",
+    "electron-builder": "^24.13.3",
+    "jsdom": "^24.1.0",
+    "typescript": "^5.5.2",
+    "vite": "^5.3.1",
+    "vitest": "^2.0.0"
+  },
+  "pnpm": {
+    "onlyBuiltDependencies": [
+      "electron",
+      "esbuild"
+    ]
+  }
+}

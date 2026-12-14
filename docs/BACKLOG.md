@@ -19,7 +19,7 @@ Las olas se ejecutan en orden. Los ítems de una misma ola pueden ir en paralelo
 - [x] **B0 · Diseño oficial, especificación alineada y backlog.** Incorporación de las 24 pantallas de Figma en
   `docs/diseno/`, íconos oficiales en `build/`, fuentes locales en `src/renderer/assets/fonts/`, alineación de
   `docs/SPECIFICATION.md` y creación de este backlog.
-- [ ] **B1 · Scaffold.** `package.json` con las dependencias aprobadas y scripts del parágrafo 12, `pnpm-lock.yaml`,
+- [x] **B1 · Scaffold.** `package.json` con las dependencias aprobadas y scripts del parágrafo 12, `pnpm-lock.yaml`,
   `tsconfig`, configs de `vite`, `electron-builder.yml`, `.gitignore`, `electron/main.ts` y `preload.ts` mínimos con
   la seguridad del parágrafo 11, `src/shared/types.ts` e `ipcChannels.ts` completos, `src/renderer/main.tsx` y `App.tsx`
   mínimos, tokens CSS del diseño con las fuentes locales y variante de alto contraste y texto grande,
