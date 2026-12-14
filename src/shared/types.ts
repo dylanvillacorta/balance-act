@@ -60,6 +60,7 @@ export interface UserProfile {
   name: string;
   createdAt: string;
   lastActiveAt: string;
+  gamesCount?: number;
 }
 
 export interface UsersData {

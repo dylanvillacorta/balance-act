@@ -262,7 +262,7 @@ export class AtomicStore {
     if (this.activeUserId && isValidUserId(this.activeUserId)) {
       return this.activeUserId;
     }
-    const usersData = await this.getUsers();
+    const usersData = await this.readUsersDataRaw();
     this.activeUserId = usersData.activeUserId;
     return this.activeUserId;
   }
@@ -332,7 +332,18 @@ export class AtomicStore {
     }
   }
 
-  public async getUsers(): Promise<UsersData> {
+  private async countCompletedGamesForUser(userId: string): Promise<number> {
+    const games = await this.readGamesForUser(userId);
+    let count = 0;
+    for (const game of games) {
+      if (game.status === 'completed') {
+        count += 1;
+      }
+    }
+    return count;
+  }
+
+  private async readUsersDataRaw(): Promise<UsersData> {
     const usersPath = path.join(this.getBaseDir(), 'users.json');
     try {
       const raw = await fs.promises.readFile(usersPath, 'utf-8');
@@ -384,6 +395,25 @@ export class AtomicStore {
     return createDefaultUsersData();
   }
 
+  public async getUsers(): Promise<UsersData> {
+    const usersData = await this.readUsersDataRaw();
+    if (usersData.users.length === 0) {
+      return usersData;
+    }
+
+    const enrichedUsers = await Promise.all(
+      usersData.users.map(async (u) => ({
+        ...u,
+        gamesCount: await this.countCompletedGamesForUser(u.id),
+      }))
+    );
+
+    return {
+      ...usersData,
+      users: enrichedUsers,
+    };
+  }
+
   public async getActiveUser(): Promise<UserProfile | null> {
     const usersData = await this.getUsers();
     if (!usersData.activeUserId) {
@@ -399,7 +429,7 @@ export class AtomicStore {
     }
 
     return this.runWithLock('users.json', async () => {
-      const usersData = await this.getUsers();
+      const usersData = await this.readUsersDataRaw();
       const user = usersData.users.find((u) => u.id === userId);
       if (!user) {
         throw new StoreError('Perfil no encontrado.');
@@ -412,7 +442,10 @@ export class AtomicStore {
       await this.writeAtomic('users.json', JSON.stringify(usersData, null, 2));
       await this.ensureUserFiles(user.id);
 
-      return { ...user };
+      return {
+        ...user,
+        gamesCount: await this.countCompletedGamesForUser(user.id),
+      };
     });
   }
 
@@ -423,7 +456,7 @@ export class AtomicStore {
     }
 
     return this.runWithLock('users.json', async () => {
-      const usersData = await this.getUsers();
+      const usersData = await this.readUsersDataRaw();
       const existing = usersData.users.find(
         (u) => normalizeProfileName(u.name) === validation.normalized
       );
@@ -436,7 +469,10 @@ export class AtomicStore {
         await this.writeAtomic('users.json', JSON.stringify(usersData, null, 2));
         await this.ensureUserFiles(existing.id);
 
-        return { ...existing };
+        return {
+          ...existing,
+          gamesCount: await this.countCompletedGamesForUser(existing.id),
+        };
       }
 
       const now = new Date().toISOString();
@@ -467,7 +503,7 @@ export class AtomicStore {
 
       await this.writeAtomic('users.json', JSON.stringify(usersData, null, 2));
 
-      return { ...newUser };
+      return { ...newUser, gamesCount: 0 };
     });
   }
 
@@ -477,27 +513,35 @@ export class AtomicStore {
     }
 
     return this.runWithLock('users.json', async () => {
-      const usersData = await this.getUsers();
+      const usersData = await this.readUsersDataRaw();
       const index = usersData.users.findIndex((u) => u.id === userId);
-      if (index === -1) {
-        return usersData;
+      if (index !== -1) {
+        usersData.users.splice(index, 1);
+        if (this.activeUserId === userId) {
+          this.activeUserId = null;
+        }
+        if (usersData.activeUserId === userId) {
+          usersData.activeUserId = null;
+        }
+
+        await this.writeAtomic('users.json', JSON.stringify(usersData, null, 2));
+
+        // Eliminar archivos aislados del usuario (confinado a baseDir/users)
+        const userDir = this.resolveUserDir(userId);
+        await fs.promises.rm(userDir, { recursive: true, force: true });
       }
 
-      usersData.users.splice(index, 1);
-      if (this.activeUserId === userId) {
-        this.activeUserId = null;
-      }
-      if (usersData.activeUserId === userId) {
-        usersData.activeUserId = null;
-      }
+      const enrichedUsers = await Promise.all(
+        usersData.users.map(async (u) => ({
+          ...u,
+          gamesCount: await this.countCompletedGamesForUser(u.id),
+        }))
+      );
 
-      await this.writeAtomic('users.json', JSON.stringify(usersData, null, 2));
-
-      // Eliminar archivos aislados del usuario (confinado a baseDir/users)
-      const userDir = this.resolveUserDir(userId);
-      await fs.promises.rm(userDir, { recursive: true, force: true });
-
-      return usersData;
+      return {
+        ...usersData,
+        users: enrichedUsers,
+      };
     });
   }
 
