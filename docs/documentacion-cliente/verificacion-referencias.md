@@ -2,7 +2,7 @@
 
 Registro de verificación de las fuentes citadas en la Memoria Descriptiva de **BalanceAct**, conforme a las secciones 6 y 12 de [`criterios-documentacion-cliente.md`](criterios-documentacion-cliente.md).
 
-- **Fecha de verificación:** 2026-12-14
+- **Fecha de verificación:** 2026-12-14 (revalidada en QA contra la API de Europe PMC `resultType=core`)
 - **Criterios verificados:** año de publicación $\ge 2023$ (máximo 3 años respecto a diciembre de 2026), acceso abierto público con texto completo en línea (PubMed Central / Europe PMC y editoriales de acceso abierto) y metadatos contrastados contra fuentes primarias (API de CrossRef y Europe PMC `resultType=core`).
 
 ## 1. `gao2026time`
