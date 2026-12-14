@@ -3,7 +3,7 @@ import { UserProfile } from '../../shared/types';
 import { ConfirmDialog } from '../components/ConfirmDialog';
 import { ScreenHeader } from '../components/ScreenHeader';
 import { UserChip } from '../components/UserChip';
-import { ResumeState } from '../lib/logicAdapters';
+import { ResumeState } from '../../logic';
 
 export interface MenuScreenProps {
   activeUser: UserProfile | null;
@@ -32,7 +32,12 @@ export function MenuScreen({
 }: MenuScreenProps): React.ReactElement {
   const [confirmDiscardOpen, setConfirmDiscardOpen] = useState(false);
   const hasInProgress = resumeState !== null;
-  const highlightedWeek = resumeState?.week ?? 1;
+  const resumeWeek = resumeState
+    ? resumeState.screen === 'GAME'
+      ? resumeState.week
+      : Math.max(1, resumeState.game.weeksPlayed)
+    : 1;
+  const highlightedWeek = resumeWeek;
 
   return (
     <main className="screen menu-screen">
@@ -65,7 +70,7 @@ export function MenuScreen({
             onClick={hasInProgress ? onContinue : onStart}
           >
             {hasInProgress
-              ? `Continuar · Semana ${resumeState.week} de 16`
+              ? `Continuar · Semana ${resumeWeek} de 16`
               : 'Jugar · Empezar semestre'}
           </button>
 
@@ -135,7 +140,7 @@ export function MenuScreen({
         title="¿Empezar una partida nueva?"
         message={
           resumeState
-            ? `Tienes una partida en la semana ${resumeState.week} de 16. Si empiezas otra, esa partida se descarta y no aparecerá en Ver avance.`
+            ? `Tienes una partida en la semana ${resumeWeek} de 16. Si empiezas otra, esa partida se descarta y no aparecerá en Ver avance.`
             : ''
         }
         cancelLabel="Continuar la partida"

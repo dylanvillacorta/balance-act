@@ -1,9 +1,9 @@
 import React, { useMemo, useState } from 'react';
 import { normalizeProfileName, validateProfileName } from '../../logic/profileName';
+import { formatRelativeActivity } from '../../logic';
 import { UserProfile } from '../../shared/types';
 import { ConfirmDialog } from '../components/ConfirmDialog';
 import { ScreenHeader } from '../components/ScreenHeader';
-import { formatProfileLastActive } from '../lib/logicAdapters';
 
 export interface UserSelectScreenProps {
   users: UserProfile[];
@@ -83,10 +83,10 @@ export function UserSelectScreen({
               const count = gamesCountByUser[user.id];
               const countLabel =
                 count === undefined
-                  ? formatProfileLastActive(user.lastActiveAt)
+                  ? formatRelativeActivity(user.lastActiveAt)
                   : count === 0
                     ? 'Sin partidas aún'
-                    : `${formatProfileLastActive(user.lastActiveAt)} · ${count} ${count === 1 ? 'partida' : 'partidas'}`;
+                    : `${formatRelativeActivity(user.lastActiveAt)} · ${count} ${count === 1 ? 'partida' : 'partidas'}`;
 
               return (
                 <div

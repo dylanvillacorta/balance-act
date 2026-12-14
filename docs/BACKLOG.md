@@ -42,7 +42,7 @@ Las olas se ejecutan en orden. Los ítems de una misma ola pueden ir en paralelo
 
 ### Ola 3 — Juego
 
-- [ ] **B5 · Pantalla GAME y sonido.** Frontera: `src/renderer/screens/GameScreen*`, componentes propios del juego,
+- [x] **B5 · Pantalla GAME y sonido.** Frontera: `src/renderer/screens/GameScreen*`, componentes propios del juego,
   `src/renderer/audio/`.
   *Acepta:* partida completa jugable con mouse y teclado; cerrar en la semana 7 y reabrir ofrece `Continuar · Semana 7 de 16`.
 

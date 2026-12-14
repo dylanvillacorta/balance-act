@@ -1,4 +1,5 @@
 import React, { useEffect, useRef } from 'react';
+import { soundEngine } from './audio';
 import { UseAppStateOptions, useAppState } from './hooks/useAppState';
 import { GameScreen } from './screens/GameScreen';
 import { GuideScreen } from './screens/GuideScreen';
@@ -21,6 +22,13 @@ const FOCUSABLE_IN_SCREEN =
 export function App({ stateOptions }: AppProps): React.ReactElement {
   const state = useAppState(stateOptions);
   const shellRef = useRef<HTMLDivElement | null>(null);
+
+  useEffect(() => {
+    soundEngine.setConfig({
+      enabled: state.settings.audioEnabled,
+      volume: state.settings.audioVolume,
+    });
+  }, [state.settings.audioEnabled, state.settings.audioVolume]);
 
   useEffect(() => {
     if (state.screen === 'SPLASH' || state.screen === 'GAME') {
@@ -109,6 +117,19 @@ export function App({ stateOptions }: AppProps): React.ReactElement {
         return (
           <GameScreen
             game={state.currentGame ?? state.resumeState?.game ?? null}
+            audioEnabled={state.settings.audioEnabled}
+            reduceMotion={state.settings.reduceMotion}
+            onToggleAudio={() => {
+              const nextEnabled = !state.settings.audioEnabled;
+              soundEngine.setConfig({
+                enabled: nextEnabled,
+                volume: state.settings.audioVolume,
+              });
+              if (nextEnabled) {
+                soundEngine.play('click');
+              }
+              void state.updateSettings({ audioEnabled: nextEnabled });
+            }}
             onPauseToMenu={() => state.navigateTo('MENU')}
             onCheckpoint={state.saveGameCheckpoint}
             onComplete={state.completeGameSession}
