@@ -1,6 +1,7 @@
 import React from 'react';
+import { AREA_IDS } from '../../logic';
 import { AreaId, DecisionRecord } from '../../shared/types';
-import { AREA_META, AREA_ORDER } from '../lib/logicAdapters';
+import { AREA_META } from '../lib/logicAdapters';
 
 export interface EvolutionChartProps {
   decisions: DecisionRecord[];
@@ -85,7 +86,7 @@ export function EvolutionChart({ decisions }: EvolutionChartProps): React.ReactE
           </text>
         ))}
 
-        {AREA_ORDER.map((area) => {
+        {AREA_IDS.map((area) => {
           const values = series[area];
           const path = values
             .map((val, idx) => `${idx === 0 ? 'M' : 'L'} ${getX(idx).toFixed(1)} ${getY(val).toFixed(1)}`)
@@ -103,7 +104,7 @@ export function EvolutionChart({ decisions }: EvolutionChartProps): React.ReactE
       </svg>
 
       <div className="evolution-chart__legend">
-        {AREA_ORDER.map((area) => (
+        {AREA_IDS.map((area) => (
           <span key={area} className="evolution-chart__legend-item">
             <span
               className="evolution-chart__swatch"

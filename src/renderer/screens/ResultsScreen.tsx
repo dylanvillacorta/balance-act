@@ -1,17 +1,16 @@
 import React, { useEffect, useMemo, useState } from 'react';
+import {
+  AREA_IDS,
+  buildFeedback,
+  formatDuration,
+  formatSeconds,
+  getClosureCopy,
+} from '../../logic';
 import { GameRecord } from '../../shared/types';
 import { DarkEnterButton } from '../components/DarkEnterButton';
 import { EvolutionChart } from '../components/EvolutionChart';
 import { ScreenHeader } from '../components/ScreenHeader';
-import {
-  AREA_META,
-  AREA_ORDER,
-  buildFeedback,
-  formatDecisionMs,
-  formatDurationMs,
-  getCardSummary,
-  getClosureBadgeText,
-} from '../lib/logicAdapters';
+import { AREA_META, getCardSummary } from '../lib/logicAdapters';
 
 export interface ResultsScreenProps {
   game: GameRecord | null;
@@ -58,7 +57,7 @@ export function ResultsScreen({
 
   const rankedCeded = useMemo(() => {
     if (!game) return [];
-    return [...AREA_ORDER]
+    return [...AREA_IDS]
       .sort((a, b) => game.cededCounts[b] - game.cededCounts[a])
       .map((area) => ({ area, count: game.cededCounts[area] }));
   }, [game]);
@@ -130,7 +129,9 @@ export function ResultsScreen({
             </table>
           </div>
 
-          <p className="results-detail-note">{feedback.detailNote}</p>
+          <p className="results-detail-note">
+            No hay una forma correcta de repartir el tiempo; lo útil es notar hacia dónde se inclinan tus decisiones.
+          </p>
         </div>
 
         <footer className="screen-footer">
@@ -152,7 +153,7 @@ export function ResultsScreen({
     );
   }
 
-  const closureBadge = getClosureBadgeText(game);
+  const closureBadge = getClosureCopy(game).chipLabel;
   const isSemester = game.endReason === 'semester';
 
   return (
@@ -176,13 +177,13 @@ export function ResultsScreen({
           </div>
 
           <div className="results-kpi-card results-kpi-card--mid">
-            <div className="results-kpi-card__value">{formatDurationMs(game.activeMs)}</div>
+            <div className="results-kpi-card__value">{formatDuration(game.activeMs)}</div>
             <div className="results-kpi-card__label">Tiempo de partida</div>
           </div>
 
           <div className="results-kpi-card">
             <div className="results-kpi-card__value">
-              {formatDecisionMs(game.meanDecisionMs)}
+              {formatSeconds(game.meanDecisionMs)}
             </div>
             <div className="results-kpi-card__label">Tiempo medio por decisión</div>
           </div>
@@ -234,8 +235,8 @@ export function ResultsScreen({
 
             <section className="results-feedback-card">
               <h2 className="results-card-title">Retroalimentación</h2>
-              <p className="results-feedback-main">{feedback.main}</p>
-              <p className="results-feedback-question">{feedback.reflection}</p>
+              <p className="results-feedback-main">{feedback.fullText}</p>
+              <p className="results-feedback-question">Para pensar: {feedback.question}</p>
             </section>
           </div>
         </div>

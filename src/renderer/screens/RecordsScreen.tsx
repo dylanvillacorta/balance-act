@@ -1,16 +1,17 @@
 import React, { useEffect, useMemo, useState } from 'react';
+import {
+  AREA_IDS,
+  formatDuration,
+  formatSeconds,
+  formatShortDate,
+  getClosureCopy,
+} from '../../logic';
 import { AreaId, GameRecord } from '../../shared/types';
 import { AreaCountCard } from '../components/AreaCountCard';
 import { ScreenHeader } from '../components/ScreenHeader';
 import {
-  AREA_ORDER,
   formatAreaList,
-  formatDecisionMs,
-  formatDurationMs,
-  formatShortDateTime,
   getCardSummary,
-  getClosureBadgeText,
-  getClosureHeadline,
   getMostCededAreas,
 } from '../lib/logicAdapters';
 
@@ -67,7 +68,7 @@ export function RecordsScreen({ games, onBack }: RecordsScreenProps): React.Reac
   }, [completedGames]);
 
   const rankedAreas = useMemo(() => {
-    return [...AREA_ORDER]
+    return [...AREA_IDS]
       .sort((a, b) => totalCeded[b] - totalCeded[a])
       .map((area) => ({ area, count: totalCeded[area] }));
   }, [totalCeded]);
@@ -94,7 +95,7 @@ export function RecordsScreen({ games, onBack }: RecordsScreenProps): React.Reac
     const headline =
       selectedGame.endReason === null
         ? `Partida en curso · semana ${selectedGame.weeksPlayed} de 16`
-        : `${getClosureHeadline(selectedGame).replace(/\.$/, '')} en la semana ${selectedGame.weeksPlayed}`;
+        : `${getClosureCopy(selectedGame).title.replace(/\.$/, '')} en la semana ${selectedGame.weeksPlayed}`;
 
     return (
       <main className="screen records-detail-screen">
@@ -160,7 +161,7 @@ export function RecordsScreen({ games, onBack }: RecordsScreenProps): React.Reac
                           {d.after.studies} · {d.after.friends} · {d.after.rest}
                           {statusSuffix}
                         </td>
-                        <td>{formatDecisionMs(d.decisionMs)}</td>
+                        <td>{formatSeconds(d.decisionMs)}</td>
                       </tr>
                     );
                   })
@@ -170,7 +171,7 @@ export function RecordsScreen({ games, onBack }: RecordsScreenProps): React.Reac
           </div>
 
           <p className="records-detail-meta">
-            {formatShortDateTime(selectedGame.startedAt)} · {selectedGame.weeksPlayed} de 16 semanas
+            {formatShortDate(selectedGame.startedAt)} · {selectedGame.weeksPlayed} de 16 semanas
           </p>
         </div>
 
@@ -233,7 +234,7 @@ export function RecordsScreen({ games, onBack }: RecordsScreenProps): React.Reac
                 games.map((game) => {
                   const mostCeded = formatAreaList(getMostCededAreas(game.cededCounts));
                   const statusLabel = game.status === 'in_progress' ? 'EN CURSO' : 'COMPLETADA';
-                  const closureLabel = game.status === 'completed' ? getClosureBadgeText(game) : '—';
+                  const closureLabel = game.status === 'completed' ? getClosureCopy(game).chipLabel : '—';
                   const moodText = `${game.pre.mood} → ${game.post?.mood ?? '—'}`;
                   const stressText = `${game.pre.stress} → ${game.post?.stress ?? '—'}`;
 
@@ -242,7 +243,7 @@ export function RecordsScreen({ games, onBack }: RecordsScreenProps): React.Reac
                       key={game.id}
                       tabIndex={0}
                       className="is-clickable"
-                      aria-label={`Ver detalle de partida del ${formatShortDateTime(game.startedAt)}`}
+                      aria-label={`Ver detalle de partida del ${formatShortDate(game.startedAt)}`}
                       onClick={() => setSelectedGameId(game.id)}
                       onKeyDown={(e) => {
                         if (e.key === 'Enter' || e.key === ' ') {
@@ -251,12 +252,12 @@ export function RecordsScreen({ games, onBack }: RecordsScreenProps): React.Reac
                         }
                       }}
                     >
-                      <td className="date-cell-coral">{formatShortDateTime(game.startedAt)}</td>
+                      <td className="date-cell-coral">{formatShortDate(game.startedAt)}</td>
                       <td>{statusLabel}</td>
                       <td>{game.weeksPlayed} / 16</td>
                       <td>{closureLabel}</td>
                       <td className={game.status === 'completed' ? 'text-coral' : ''}>{mostCeded}</td>
-                      <td>{formatDurationMs(game.activeMs)}</td>
+                      <td>{formatDuration(game.activeMs)}</td>
                       <td>{moodText}</td>
                       <td>{stressText}</td>
                     </tr>
