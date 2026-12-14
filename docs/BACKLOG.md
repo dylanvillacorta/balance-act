@@ -35,7 +35,7 @@ Las olas se ejecutan en orden. Los ítems de una misma ola pueden ir en paralelo
 - [ ] **B3 · Lógica pura, mazo y retroalimentación.** Frontera: `src/logic/` salvo `profileName.ts`,
   `src/shared/deck.ts` con las 24 cartas, `src/shared/feedback.ts`, `tests/logic/` y `tests/deck/`.
   *Acepta:* cada regla del parágrafo 5 y validación del mazo (cantidad, IDs únicos, rangos) cubiertas por tests.
-- [ ] **B4 · Interfaz base y navegación.** Frontera: `src/renderer/` salvo `GameScreen` y audio: componentes, diálogo
+- [x] **B4 · Interfaz base y navegación.** Frontera: `src/renderer/` salvo `GameScreen` y audio: componentes, diálogo
   modal accesible, hook de estado sobre `window.balanceActApi` y las pantallas `SPLASH`, `USER_SELECT`, `MENU`, `GUIDE`,
   `SETTINGS`, `RECORDS`, `PRE`, `POST` y `RESULTS` según el diseño.
   *Acepta:* navegación completa sin callejones sin salida, teclado completo, ajustes aplicados al instante.

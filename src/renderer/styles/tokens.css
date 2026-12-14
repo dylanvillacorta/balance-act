@@ -15,12 +15,17 @@
 }
 
 :root {
+  /* Unidad de escala proporcional respecto al lienzo base 1280x720 (16:9) */
+  --u: min(calc(100vw / 1280), calc(100vh / 720));
+
   /* Paleta oficial (docs/diseno/README.md) */
   --color-bg-main: #FAF6EF;
   --color-surface-panel: #F6F3EC;
   --color-surface-beige: #EFE9DD;
   --color-surface-beige-2: #E3DED4;
   --color-brand-beige: #E8DCC4;
+  --color-surface-white: #FFFFFF;
+  --color-surface-row-alt: #F2EFE9;
 
   --color-text-main: #16233F;
   --color-text-secondary: #7B8499;
@@ -36,55 +41,65 @@
   --color-teal: #1F8A7A;
   --color-teal-bg: #E3FFFB;
   --color-lilac-bg: #E7E4FF;
+  --color-gold: #E8A71C;
+  --color-user-chip-bg: #FFF3B0;
+  --color-user-chip-border: #E8D575;
+  --color-panel-dark-cell: #34415C;
+  --color-kbd-dark: #2E3B59;
 
   /* Colores de áreas */
   --color-area-studies: #16233F;
+  --color-area-studies-bg: #E6ECF7;
   --color-area-friends: #E8A71C;
+  --color-area-friends-bg: #FEF7DF;
   --color-area-rest: #7A6BD6;
+  --color-area-rest-bg: #E9E6FA;
 
   /* Bordes y foco */
   --color-border-soft: #E3DED4;
   --color-border-strong: #16233F;
   --color-focus-ring: #3054A5;
+  --color-backdrop: rgba(22, 35, 63, 0.45);
 
-  /* Tipografía */
+  /* Tipografía escalada con --u */
   --font-sans: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-  --font-size-xs: 0.75rem;
-  --font-size-sm: 0.875rem;
-  --font-size-base: 1rem;
-  --font-size-lg: 1.25rem;
-  --font-size-xl: 1.5rem;
-  --font-size-2xl: 2rem;
-  --font-size-3xl: 2.5rem;
+  --font-size-xs: calc(12 * var(--u));
+  --font-size-sm: calc(14 * var(--u));
+  --font-size-base: calc(16 * var(--u));
+  --font-size-lg: calc(20 * var(--u));
+  --font-size-xl: calc(24 * var(--u));
+  --font-size-2xl: calc(32 * var(--u));
+  --font-size-3xl: calc(44 * var(--u));
   --line-height-tight: 1.2;
-  --line-height-base: 1.5;
+  --line-height-base: 1.45;
 
   /* Radios */
-  --radius-sm: 8px;
-  --radius-md: 14px;
-  --radius-lg: 20px;
-  --radius-xl: 28px;
+  --radius-sm: calc(8 * var(--u));
+  --radius-md: calc(14 * var(--u));
+  --radius-lg: calc(20 * var(--u));
+  --radius-xl: calc(28 * var(--u));
   --radius-pill: 9999px;
 
   /* Sombras */
-  --shadow-sm: 0 2px 8px rgba(22, 35, 63, 0.06);
-  --shadow-md: 0 8px 24px rgba(22, 35, 63, 0.08);
-  --shadow-lg: 0 16px 40px rgba(22, 35, 63, 0.12);
+  --shadow-sm: 0 calc(2 * var(--u)) calc(8 * var(--u)) rgba(22, 35, 63, 0.06);
+  --shadow-md: 0 calc(8 * var(--u)) calc(24 * var(--u)) rgba(22, 35, 63, 0.08);
+  --shadow-lg: 0 calc(16 * var(--u)) calc(40 * var(--u)) rgba(22, 35, 63, 0.14);
 
   /* Espaciados */
-  --space-1: 4px;
-  --space-2: 8px;
-  --space-3: 12px;
-  --space-4: 16px;
-  --space-5: 20px;
-  --space-6: 24px;
-  --space-8: 32px;
-  --space-10: 40px;
-  --space-12: 48px;
+  --space-1: calc(4 * var(--u));
+  --space-2: calc(8 * var(--u));
+  --space-3: calc(12 * var(--u));
+  --space-4: calc(16 * var(--u));
+  --space-5: calc(20 * var(--u));
+  --space-6: calc(24 * var(--u));
+  --space-8: calc(32 * var(--u));
+  --space-10: calc(40 * var(--u));
+  --space-12: calc(48 * var(--u));
 
   /* Transiciones */
   --transition-fast: 150ms ease;
   --transition-normal: 250ms ease;
+  --splash-fade-duration: 300ms;
 }
 
 [data-contrast='high'] {
@@ -93,9 +108,11 @@
   --color-surface-beige: #EBEBEB;
   --color-surface-beige-2: #D4D4D4;
   --color-brand-beige: #E0D2B4;
+  --color-surface-white: #FFFFFF;
+  --color-surface-row-alt: #EAEAEA;
 
   --color-text-main: #0A101F;
-  --color-text-secondary: #3A4256;
+  --color-text-secondary: #2F374A;
   --color-text-inverse: #FFFFFF;
 
   --color-primary-blue: #1D3B82;
@@ -108,6 +125,11 @@
   --color-teal: #115E52;
   --color-teal-bg: #CCF7F0;
   --color-lilac-bg: #DCD6FF;
+  --color-gold: #B37B00;
+  --color-user-chip-bg: #FFF099;
+  --color-user-chip-border: #0A101F;
+  --color-area-friends: #B37B00;
+  --color-area-rest: #5142B8;
 
   --color-border-soft: #5C6478;
   --color-border-strong: #0A101F;
@@ -115,11 +137,11 @@
 }
 
 [data-text-size='large'] {
-  --font-size-xs: 0.875rem;
-  --font-size-sm: 1rem;
-  --font-size-base: 1.1875rem;
-  --font-size-lg: 1.4375rem;
-  --font-size-xl: 1.75rem;
-  --font-size-2xl: 2.25rem;
-  --font-size-3xl: 2.875rem;
+  --font-size-xs: calc(14 * var(--u));
+  --font-size-sm: calc(16 * var(--u));
+  --font-size-base: calc(18 * var(--u));
+  --font-size-lg: calc(22 * var(--u));
+  --font-size-xl: calc(27 * var(--u));
+  --font-size-2xl: calc(35 * var(--u));
+  --font-size-3xl: calc(48 * var(--u));
 }
