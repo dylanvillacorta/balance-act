@@ -1,9 +1,9 @@
 import React, { useEffect, useState } from 'react';
+import { getClosureCopy } from '../../logic';
 import { GameRecord, LikertPair } from '../../shared/types';
 import { DarkEnterButton } from '../components/DarkEnterButton';
 import { LikertScale } from '../components/LikertScale';
 import { ScreenHeader } from '../components/ScreenHeader';
-import { getClosureHeadline } from '../lib/logicAdapters';
 
 export interface PostScreenProps {
   game: GameRecord | null;
@@ -39,7 +39,7 @@ export function PostScreen({ game, onBack, onSubmit }: PostScreenProps): React.R
   const headline = game
     ? game.endReason === 'semester'
       ? `Partida terminada en la semana ${game.weeksPlayed}: Semestre completo.`
-      : `Partida terminada en la semana ${game.weeksPlayed}: ${getClosureHeadline(game)}`
+      : `Partida terminada en la semana ${game.weeksPlayed}: ${getClosureCopy(game).title}`
     : 'Partida terminada.';
 
   return (

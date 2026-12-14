@@ -1,5 +1,13 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
+import {
+  ResumeState,
+  completeGame,
+  createNewGame,
+  getResumeState,
+  getStartDestination,
+} from '../../logic';
 import { normalizeProfileName, validateProfileName } from '../../logic/profileName';
+import { DECK } from '../../shared/deck';
 import {
   BalanceActApi,
   GameRecord,
@@ -9,13 +17,6 @@ import {
   UserSettings,
   UsersData,
 } from '../../shared/types';
-import {
-  ResumeState,
-  completeGamePost,
-  createInitialGame,
-  getResumeState,
-  getStartDestination,
-} from '../lib/logicAdapters';
 
 export const SPLASH_DURATION_MS = 2500;
 
@@ -399,7 +400,7 @@ export function useAppState(options: UseAppStateOptions = {}): AppState {
 
   const submitPre = useCallback(async (pre: LikertPair) => {
     setErrorMessage(null);
-    const newGame = createInitialGame(generateGameId(), pre);
+    const newGame = createNewGame(pre, DECK, Math.random, { id: generateGameId() });
     const api = getApi();
     if (api) {
       try {
@@ -452,7 +453,7 @@ export function useAppState(options: UseAppStateOptions = {}): AppState {
         setScreen('MENU');
         return;
       }
-      const finalized = completeGamePost(baseGame, post);
+      const finalized = completeGame(baseGame, post);
       const api = getApi();
       if (api) {
         try {
