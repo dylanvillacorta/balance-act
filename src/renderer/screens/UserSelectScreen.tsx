@@ -71,7 +71,7 @@ export function UserSelectScreen({
 
   return (
     <main className="screen user-select-screen">
-      <ScreenHeader title="Perfil" />
+      <ScreenHeader title="Selección de perfil" />
 
       <div className="screen-content user-select-content">
         <p className="user-select-subtitle">Selecciona tu perfil o crea uno para empezar.</p>
