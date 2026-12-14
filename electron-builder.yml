@@ -1,0 +1,32 @@
+appId: com.balanceact.app
+productName: BalanceAct
+asar: true
+directories:
+  output: release
+  buildResources: build
+files:
+  - dist/**/*
+  - dist-electron/**/*
+  - package.json
+  - "!**/*.map"
+  - "!tests/**"
+  - "!docs/**"
+  - "!scripts/**"
+  - "!src/**"
+  - "!electron/**"
+win:
+  requestedExecutionLevel: asInvoker
+  icon: build/icon.ico
+  target:
+    - nsis
+    - portable
+nsis:
+  oneClick: true
+  perMachine: false
+  allowElevation: false
+  createDesktopShortcut: true
+  createStartMenuShortcut: true
+  artifactName: "${productName}-Setup-${version}.${ext}"
+portable:
+  artifactName: "${productName}-${version}-portable.${ext}"
+  requestExecutionLevel: user
