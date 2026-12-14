@@ -1,0 +1,12 @@
+[submodule "docs/documentacion-cliente/Memoria_Descriptiva"]
+	path = docs/documentacion-cliente/Memoria_Descriptiva
+	url = https://github.com/ImanolZela/Memoria_Descriptiva.git
+	branch = balance-act
+[submodule "docs/documentacion-cliente/Manual_de_Usuario"]
+	path = docs/documentacion-cliente/Manual_de_Usuario
+	url = https://github.com/ImanolZela/Manual_de_Usuario.git
+	branch = balance-act
+[submodule "docs/documentacion-cliente/Code"]
+	path = docs/documentacion-cliente/Code
+	url = https://github.com/ImanolZela/Code.git
+	branch = balance-act

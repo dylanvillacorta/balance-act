@@ -410,7 +410,7 @@ async function run() {
   await waitText('Continuar · Semana 7 de 16');
 
   // 07. SETTINGS + variantes alto contraste y texto grande
-  await clickButtonByText('Ajustes');
+  await clickButtonByText('Configuración');
   await waitText('Se guarda al instante en este perfil');
   await shot('07-ajustes.png');
 
@@ -430,7 +430,7 @@ async function run() {
   await wait(100);
 
   // 10-12. GUIDE pasos 1 a 3
-  await clickButtonByText('Ver guía de nuevo');
+  await clickButtonByText('Ver instrucciones de nuevo');
   await waitText('OBSERVA');
   await shot('10-guia-paso-1.png');
 
@@ -442,7 +442,7 @@ async function run() {
   await waitText('APRENDE');
   await shot('12-guia-paso-3.png');
 
-  await clickButtonByText('Volver a ajustes');
+  await clickButtonByText('Volver a configuración');
   await waitText('Se guarda al instante en este perfil');
   await clickButtonByText('Volver al menú');
   await waitText('Continuar · Semana 7 de 16');

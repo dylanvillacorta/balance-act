@@ -37,7 +37,7 @@ export function GuideScreen({
 
   return (
     <main className="screen guide-screen">
-      <ScreenHeader title="Guía" />
+      <ScreenHeader title="Instrucciones" />
 
       <div className="screen-content guide-content">
         <div className="guide-step-kicker">PASO {current.number}:</div>
@@ -160,7 +160,7 @@ export function GuideScreen({
               className="btn btn-gold-action"
               onClick={() => void onFinish()}
             >
-              {origin === 'SETTINGS' ? 'Volver a ajustes' : 'Empezar'}
+              {origin === 'SETTINGS' ? 'Volver a configuración' : 'Empezar'}
             </button>
           )}
         </div>
