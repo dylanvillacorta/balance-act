@@ -32,7 +32,7 @@ Las olas se ejecutan en orden. Los ítems de una misma ola pueden ir en paralelo
 - [x] **B2 · Persistencia e IPC.** Frontera: `electron/storage/`, `electron/ipcValidation.ts`, handlers en
   `electron/main.ts`, `electron/preload.ts`, `tests/storage/`.
   *Acepta:* tests con carpeta temporal en los tres escenarios, aislamiento entre perfiles, argumentos inválidos rechazados.
-- [ ] **B3 · Lógica pura, mazo y retroalimentación.** Frontera: `src/logic/` salvo `profileName.ts`,
+- [x] **B3 · Lógica pura, mazo y retroalimentación.** Frontera: `src/logic/` salvo `profileName.ts`,
   `src/shared/deck.ts` con las 24 cartas, `src/shared/feedback.ts`, `tests/logic/` y `tests/deck/`.
   *Acepta:* cada regla del parágrafo 5 y validación del mazo (cantidad, IDs únicos, rangos) cubiertas por tests.
 - [ ] **B4 · Interfaz base y navegación.** Frontera: `src/renderer/` salvo `GameScreen` y audio: componentes, diálogo
