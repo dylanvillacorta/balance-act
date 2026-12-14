@@ -50,7 +50,7 @@ Las olas se ejecutan en orden. Los ítems de una misma ola pueden ir en paralelo
 
 - [x] **B6 · Capturas programáticas** (`scripts/capture-screenshots*`, `docs/capturas/`).
   *Acepta:* `pnpm docs:screenshots` genera todas las pantallas y estados sin tocar la carpeta real.
-- [ ] **B7 · Empaquetado** (`electron-builder.yml`, `build/`, `tests/packaging/`).
+- [x] **B7 · Empaquetado** (`electron-builder.yml`, `build/`, `tests/packaging/`).
   *Acepta:* `pnpm dist` genera instalador por usuario y portable con el ícono oficial, sin administrador y con la misma
   carpeta de datos.
 - [ ] **B8 · QA integral.** Recorrer los criterios de aceptación del parágrafo 14 sobre la app empaquetada en los tres
