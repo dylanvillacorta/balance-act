@@ -58,6 +58,11 @@ button:disabled {
   outline-offset: calc(2 * var(--u));
 }
 
+main[tabindex='-1']:focus,
+h1[tabindex='-1']:focus {
+  outline: none;
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
@@ -106,8 +111,10 @@ button:disabled {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  min-height: calc(70 * var(--u));
   padding-bottom: calc(14 * var(--u));
   border-bottom: calc(2 * var(--u)) solid var(--color-brand-beige);
+  position: relative;
   flex-shrink: 0;
 }
 
@@ -124,10 +131,14 @@ button:disabled {
 }
 
 .brand-header-logo {
-  height: calc(56 * var(--u));
-  width: auto;
+  width: calc(188 * var(--u));
+  height: auto;
   display: block;
   user-select: none;
+  margin-top: calc(-22 * var(--u));
+  margin-bottom: calc(-34 * var(--u));
+  position: relative;
+  z-index: 1;
 }
 
 .screen-content {
@@ -187,10 +198,6 @@ button:disabled {
   background-color: var(--color-gold);
   color: var(--color-text-main);
   font-size: var(--font-size-lg);
-}
-
-[data-contrast='high'] .btn-primary-wide {
-  color: #FFFFFF;
 }
 
 .btn-blue {
@@ -399,10 +406,24 @@ button:disabled {
 
 .area-meter__tile {
   width: calc(28 * var(--u));
-  height: calc(28 * var(--u));
-  border-radius: calc(6 * var(--u));
-  object-fit: cover;
-  display: block;
+  height: calc(34 * var(--u));
+  border-radius: calc(5 * var(--u));
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.area-meter__tile--studies {
+  background-color: var(--color-area-studies);
+}
+
+.area-meter__tile--friends {
+  background-color: var(--color-area-friends);
+}
+
+.area-meter__tile--rest {
+  background-color: var(--color-area-rest);
 }
 
 .area-meter__name {
@@ -546,10 +567,6 @@ button:disabled {
   color: var(--color-text-main);
 }
 
-[data-contrast='high'] .likert-opt.is-selected {
-  color: #FFFFFF;
-}
-
 .likert-anchors {
   display: flex;
   align-items: center;
@@ -561,10 +578,14 @@ button:disabled {
 /* Tabla oscura de encabezado */
 .data-table-wrap {
   width: 100%;
-  border-radius: calc(4 * var(--u));
+  border-radius: 0;
   overflow: hidden;
   border: calc(1 * var(--u)) solid var(--color-border-soft);
   background-color: var(--color-surface-white);
+}
+
+.data-table td.is-nowrap {
+  white-space: nowrap;
 }
 
 .data-table {

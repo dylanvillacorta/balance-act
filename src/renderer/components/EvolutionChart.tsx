@@ -53,19 +53,19 @@ export function EvolutionChart({ decisions }: EvolutionChartProps): React.ReactE
                 y1={y}
                 x2={width - padRight}
                 y2={y}
-                stroke={isRiskLine ? '#9AA2B1' : '#E3DED4'}
+                stroke={isRiskLine ? 'var(--color-chart-risk-line)' : 'var(--color-border-soft)'}
                 strokeWidth={isRiskLine ? 2 : 1}
               />
               {isRiskLine &&
                 Array.from({ length: pointsCount }).map((_, idx) => (
-                  <circle key={idx} cx={getX(idx)} cy={y} r={3} fill="#9AA2B1" />
+                  <circle key={idx} cx={getX(idx)} cy={y} r={3} fill="var(--color-chart-risk-line)" />
                 ))}
               <text
                 x={padLeft - 8}
                 y={y + 4}
                 textAnchor="end"
                 fontSize="11"
-                fill="#16233F"
+                fill="var(--color-text-main)"
               >
                 {tick}
               </text>
@@ -80,7 +80,7 @@ export function EvolutionChart({ decisions }: EvolutionChartProps): React.ReactE
             y={height - 6}
             textAnchor="middle"
             fontSize="11"
-            fill="#16233F"
+            fill="var(--color-text-main)"
           >
             {idx === 0 ? 'Inicio' : String(idx)}
           </text>
@@ -91,7 +91,7 @@ export function EvolutionChart({ decisions }: EvolutionChartProps): React.ReactE
           const path = values
             .map((val, idx) => `${idx === 0 ? 'M' : 'L'} ${getX(idx).toFixed(1)} ${getY(val).toFixed(1)}`)
             .join(' ');
-          const color = AREA_META[area].colorHex;
+          const color = AREA_META[area].colorToken;
           return (
             <g key={area}>
               <path d={path} fill="none" stroke={color} strokeWidth={2.5} strokeLinejoin="round" />
@@ -108,7 +108,7 @@ export function EvolutionChart({ decisions }: EvolutionChartProps): React.ReactE
           <span key={area} className="evolution-chart__legend-item">
             <span
               className="evolution-chart__swatch"
-              style={{ backgroundColor: AREA_META[area].colorHex }}
+              style={{ backgroundColor: AREA_META[area].colorToken }}
               aria-hidden="true"
             />
             <span>{AREA_META[area].name}</span>

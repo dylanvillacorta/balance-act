@@ -6,8 +6,8 @@ export interface AreaMeta {
   id: AreaId;
   name: string;
   short: string;
-  colorHex: string;
-  tintBg: string;
+  colorToken: string;
+  tintBgToken: string;
 }
 
 export const AREA_META: Record<AreaId, AreaMeta> = {
@@ -15,22 +15,22 @@ export const AREA_META: Record<AreaId, AreaMeta> = {
     id: 'studies',
     name: AREA_LABELS.studies,
     short: 'E',
-    colorHex: '#16233F',
-    tintBg: '#E6ECF7',
+    colorToken: 'var(--color-area-studies)',
+    tintBgToken: 'var(--color-area-studies-bg)',
   },
   friends: {
     id: 'friends',
     name: AREA_LABELS.friends,
     short: 'A',
-    colorHex: '#E8A71C',
-    tintBg: '#FEF7DF',
+    colorToken: 'var(--color-area-friends)',
+    tintBgToken: 'var(--color-area-friends-bg)',
   },
   rest: {
     id: 'rest',
     name: AREA_LABELS.rest,
     short: 'D',
-    colorHex: '#7A6BD6',
-    tintBg: '#E9E6FA',
+    colorToken: 'var(--color-area-rest)',
+    tintBgToken: 'var(--color-area-rest-bg)',
   },
 };
 
