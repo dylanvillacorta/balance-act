@@ -59,6 +59,7 @@
   --color-border-soft: #E3DED4;
   --color-border-strong: #16233F;
   --color-focus-ring: #3054A5;
+  --color-chart-risk-line: #9AA2B1;
   --color-backdrop: rgba(22, 35, 63, 0.45);
 
   /* Tipografía escalada con --u */
@@ -125,15 +126,17 @@
   --color-teal: #115E52;
   --color-teal-bg: #CCF7F0;
   --color-lilac-bg: #DCD6FF;
-  --color-gold: #B37B00;
-  --color-user-chip-bg: #FFF099;
+  --color-gold: #E8A71C;
+  --color-user-chip-bg: #FFF3B0;
   --color-user-chip-border: #0A101F;
-  --color-area-friends: #B37B00;
+  --color-area-studies: #0A101F;
+  --color-area-friends: #9E6B00;
   --color-area-rest: #5142B8;
 
   --color-border-soft: #5C6478;
   --color-border-strong: #0A101F;
   --color-focus-ring: #0A101F;
+  --color-chart-risk-line: #5C6478;
 }
 
 [data-text-size='large'] {

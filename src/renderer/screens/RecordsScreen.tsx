@@ -32,6 +32,16 @@ function formatDeltaSigned(n: number): string {
 export function RecordsScreen({ games, onBack }: RecordsScreenProps): React.ReactElement {
   const [selectedGameId, setSelectedGameId] = useState<string | null>(null);
 
+  useEffect(() => {
+    const heading = document.querySelector<HTMLElement>('.records-detail-screen h1, .records-screen h1');
+    if (heading) {
+      if (!heading.hasAttribute('tabindex')) {
+        heading.setAttribute('tabindex', '-1');
+      }
+      heading.focus();
+    }
+  }, [selectedGameId]);
+
   const selectedGame = useMemo(
     () => games.find((g) => g.id === selectedGameId) ?? null,
     [games, selectedGameId],
@@ -153,11 +163,11 @@ export function RecordsScreen({ games, onBack }: RecordsScreenProps): React.Reac
                         </td>
                         <td>{summary.situation}</td>
                         <td>{summary.optionLabel}</td>
-                        <td>
+                        <td className="is-nowrap">
                           E {formatDeltaSigned(d.delta.studies)} · A {formatDeltaSigned(d.delta.friends)} · D{' '}
                           {formatDeltaSigned(d.delta.rest)}
                         </td>
-                        <td className={minVal <= 0 || maxVal >= 100 ? 'text-teal-strong' : ''}>
+                        <td className={`is-nowrap${minVal <= 0 || maxVal >= 100 ? ' text-teal-strong' : ''}`}>
                           {d.after.studies} · {d.after.friends} · {d.after.rest}
                           {statusSuffix}
                         </td>

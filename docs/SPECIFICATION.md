@@ -289,6 +289,7 @@ export interface UserProfile {
   name: string;
   createdAt: string;
   lastActiveAt: string;
+  gamesCount?: number;
 }
 
 export interface UsersData {
@@ -333,7 +334,7 @@ Todos los canales expuestos por `preload.ts` validan argumentos, tipos y rangos 
 
 | Método en `window.balanceActApi` | Propósito |
 | :--- | :--- |
-| `getUsers(): Promise<UsersData>` | Lee `users.json` con la lista de perfiles y `activeUserId`. |
+| `getUsers(): Promise<UsersData>` | Lee `users.json` con la lista de perfiles y `activeUserId`; calcula `gamesCount` (partidas completadas) por perfil en el proceso principal sin exponer el historial de partidas. |
 | `getActiveUser(): Promise<UserProfile \| null>` | Resuelve el perfil activo actual o `null`. |
 | `selectUser(userId: string): Promise<UserProfile>` | Valida `userId`, actualiza `activeUserId` y `lastActiveAt`. |
 | `createUser(name: string): Promise<UserProfile>` | Recorta espacios extremos, valida longitud (`1..32`) y caracteres permitidos, crea `users/<id>/` y archivos iniciales. |

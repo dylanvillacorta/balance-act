@@ -32,7 +32,7 @@ export function ClosureView({ game, onContinue }: ClosureViewProps): React.React
       </div>
 
       <div className="game-closure-footer">
-        <DarkEnterButton label="Continuar" onClick={onContinue} />
+        <DarkEnterButton label="Continuar" showKbd={false} onClick={onContinue} />
       </div>
     </div>
   );

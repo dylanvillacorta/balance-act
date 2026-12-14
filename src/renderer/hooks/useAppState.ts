@@ -188,6 +188,14 @@ export function useAppState(options: UseAppStateOptions = {}): AppState {
   const navigateTo = useCallback((next: ScreenId) => {
     setErrorMessage(null);
     setScreen(next);
+    if (next === 'USER_SELECT') {
+      const api = getApi();
+      if (api) {
+        void invokeSafe(() => api.getUsers())
+          .then((fresh) => setUsersData(fresh))
+          .catch(() => {});
+      }
+    }
   }, []);
 
   const loadActiveProfileState = useCallback(async (api: BalanceActApi) => {

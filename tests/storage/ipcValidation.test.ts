@@ -5,6 +5,7 @@ import {
   sanitizeIpcError,
   USER_ID_PATTERN,
   validateGameRecord,
+  validateGamesCount,
   validateSettingsPatch,
   validateUserId,
   validateUserName,
@@ -305,5 +306,16 @@ describe('Sanitización de errores IPC hacia el renderer', () => {
     expect(sanitized.message).not.toContain('C:\\');
     expect(sanitized.message).not.toContain('AppData');
     expect(sanitized.message).not.toContain('BalanceAct');
+  });
+});
+
+describe('Validación IPC: gamesCount', () => {
+  it('acepta enteros no negativos y rechaza negativos, decimales o no numéricos', () => {
+    expect(validateGamesCount(0)).toBe(0);
+    expect(validateGamesCount(3)).toBe(3);
+
+    for (const invalid of [-1, 1.5, Number.NaN, Number.POSITIVE_INFINITY, '2', null, undefined]) {
+      expect(() => validateGamesCount(invalid)).toThrow(IpcValidationError);
+    }
   });
 });

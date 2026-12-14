@@ -84,5 +84,20 @@ describe('summary y feedback', () => {
     const tieFeedback = buildFeedback(scenarios[2]);
     expect(tieFeedback.cededLine).toContain('Las tres áreas');
     expect(tieFeedback.rebalanceLine).toContain('2 decisiones de reequilibrio');
+
+    const mixedScenario: Pick<GameRecord, 'decisions' | 'endReason' | 'limitHits' | 'weeksPlayed'> = {
+      weeksPlayed: 9,
+      endReason: 'limit',
+      limitHits: [
+        { area: 'studies', extreme: 'max' },
+        { area: 'rest', extreme: 'min' },
+      ],
+      decisions: [makeDecision(1, ['rest'], false)],
+    };
+    const mixedClosure = getClosureCopy(mixedScenario);
+    const mixedFeedback = buildFeedback(mixedScenario);
+    expect(mixedClosure.title).toContain('límites');
+    expect(mixedFeedback.fullText).not.toMatch(FORBIDDEN_WORDS);
+    expect(mixedFeedback.question).not.toMatch(FORBIDDEN_WORDS);
   });
 });

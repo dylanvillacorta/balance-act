@@ -32,6 +32,16 @@ export function ResultsScreen({
   const [showDetail, setShowDetail] = useState(false);
 
   useEffect(() => {
+    const heading = document.querySelector<HTMLElement>('.results-detail-screen h1, .results-screen h1');
+    if (heading) {
+      if (!heading.hasAttribute('tabindex')) {
+        heading.setAttribute('tabindex', '-1');
+      }
+      heading.focus();
+    }
+  }, [showDetail]);
+
+  useEffect(() => {
     const handleKeyDown = (event: KeyboardEvent) => {
       if (event.key === 'Escape') {
         event.preventDefault();
@@ -115,11 +125,11 @@ export function ResultsScreen({
                       <td>{d.week}</td>
                       <td>{summary.situation}</td>
                       <td>{summary.optionLabel}</td>
-                      <td>
+                      <td className="is-nowrap">
                         E {formatDeltaSigned(d.delta.studies)} · A {formatDeltaSigned(d.delta.friends)} · D{' '}
                         {formatDeltaSigned(d.delta.rest)}
                       </td>
-                      <td>
+                      <td className="is-nowrap">
                         {d.after.studies} · {d.after.friends} · {d.after.rest}
                       </td>
                     </tr>
@@ -211,14 +221,14 @@ export function ResultsScreen({
                     <div key={area} className="results-ceded-row">
                       <span
                         className="results-ceded-row__name"
-                        style={{ color: meta.colorHex }}
+                        style={{ color: meta.colorToken }}
                       >
                         {meta.name}
                       </span>
                       <div className="results-ceded-row__track" aria-hidden="true">
                         <div
                           className="results-ceded-row__fill"
-                          style={{ width: `${pct}%`, backgroundColor: meta.colorHex }}
+                          style={{ width: `${pct}%`, backgroundColor: meta.colorToken }}
                         />
                       </div>
                       <span className="results-ceded-row__val">

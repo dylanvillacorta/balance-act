@@ -247,8 +247,26 @@ function seedInitialData() {
     ],
   });
 
+  const diegoCompleted = buildSeededGame({
+    id: 'game-diego-completed-prev',
+    startedAt: '2026-12-13T16:20:00.000Z',
+    endedAt: '2026-12-13T16:25:00.000Z',
+    status: 'completed',
+    pre: { mood: 3, stress: 3 },
+    post: { mood: 4, stress: 2 },
+    activeMs: 140_000,
+    steps: [
+      { cardId: 'c01', side: 'left', decisionMs: 3600 },
+      { cardId: 'c02', side: 'left', decisionMs: 3900 },
+      { cardId: 'c05', side: 'left', decisionMs: 4100 },
+      { cardId: 'c06', side: 'left', decisionMs: 3700 },
+      { cardId: 'c08', side: 'left', decisionMs: 4300 },
+      { cardId: 'c09', side: 'left', decisionMs: 4600 },
+    ],
+  });
+
   writeUserGames(USERS.valeria.id, [valeriaInProgress, valeriaCompletedLimit, valeriaCompletedSemester]);
-  writeUserGames(USERS.diego.id, []);
+  writeUserGames(USERS.diego.id, [diegoCompleted]);
   writeUserGames(USERS.ana.id, []);
 }
 

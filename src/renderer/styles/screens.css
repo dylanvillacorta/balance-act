@@ -54,9 +54,11 @@
 
 .splash-subtitle {
   margin: 0;
+  width: calc(310 * var(--u));
+  max-width: 100%;
   font-size: var(--font-size-base);
   color: var(--color-text-main);
-  text-align: center;
+  text-align: left;
 }
 
 /* USER_SELECT (02.png, 03.png) */
@@ -265,10 +267,6 @@
   letter-spacing: 0.04em;
 }
 
-[data-contrast='high'] .menu-badge {
-  color: #FFFFFF;
-}
-
 .menu-headline {
   margin: 0;
   font-size: calc(52 * var(--u));
@@ -350,6 +348,10 @@
 .semester-cell.is-current {
   background-color: var(--color-gold);
   color: #FFFFFF;
+}
+
+[data-contrast='high'] .semester-cell.is-current {
+  color: var(--color-text-main);
 }
 
 .menu-disclaimer {
@@ -449,10 +451,6 @@
   background-color: var(--color-gold);
 }
 
-[data-contrast='high'] .text-size-opt.is-active {
-  color: #FFFFFF;
-}
-
 .settings-note {
   margin: 0;
   font-size: var(--font-size-sm);
@@ -510,8 +508,8 @@
 
 .area-count-card {
   background-color: var(--color-surface-white);
-  border: calc(2 * var(--u)) solid var(--color-border-soft);
-  border-radius: calc(4 * var(--u));
+  border: calc(2.5 * var(--u)) solid var(--color-border-soft);
+  border-radius: 0;
   padding: calc(14 * var(--u)) calc(18 * var(--u));
   display: flex;
   flex-direction: column;
@@ -804,7 +802,8 @@
 
 /* RESULTS (22.png, 23.png) */
 .results-content {
-  gap: calc(18 * var(--u));
+  gap: calc(14 * var(--u));
+  padding-top: calc(18 * var(--u));
 }
 
 .results-kpi-grid {
@@ -817,10 +816,10 @@
   background-color: var(--color-surface-white);
   border: calc(1.5 * var(--u)) solid #DCE4F5;
   border-radius: calc(12 * var(--u));
-  padding: calc(16 * var(--u)) calc(22 * var(--u));
+  padding: calc(13 * var(--u)) calc(20 * var(--u));
   display: flex;
   flex-direction: column;
-  gap: calc(6 * var(--u));
+  gap: calc(4 * var(--u));
 }
 
 .results-kpi-card--primary {
@@ -883,7 +882,7 @@
 .results-feedback-card {
   background-color: var(--color-surface-white);
   border-radius: calc(14 * var(--u));
-  padding: calc(16 * var(--u)) calc(20 * var(--u));
+  padding: calc(14 * var(--u)) calc(18 * var(--u));
   display: flex;
   flex-direction: column;
 }
@@ -891,17 +890,17 @@
 .results-feedback-card {
   background-color: #FBEBC2;
   border: calc(1.5 * var(--u)) solid #EFD595;
-  gap: calc(8 * var(--u));
+  gap: calc(6 * var(--u));
 }
 
 .results-right-col {
   display: flex;
   flex-direction: column;
-  gap: calc(14 * var(--u));
+  gap: calc(12 * var(--u));
 }
 
 .results-card-title {
-  margin: 0 0 calc(10 * var(--u));
+  margin: 0 0 calc(8 * var(--u));
   font-size: var(--font-size-base);
   font-weight: 700;
   color: var(--color-text-main);
@@ -911,17 +910,18 @@
 .results-ceded-card .results-card-title,
 .results-feedback-card .results-card-title {
   text-align: left;
-  margin-bottom: calc(6 * var(--u));
+  margin-bottom: calc(4 * var(--u));
 }
 
 .evolution-chart {
   display: flex;
   flex-direction: column;
-  gap: calc(8 * var(--u));
+  gap: calc(6 * var(--u));
 }
 
 .evolution-chart__svg {
   width: 100%;
+  max-height: calc(240 * var(--u));
   height: auto;
   display: block;
 }
@@ -950,7 +950,7 @@
 .results-ceded-list {
   display: flex;
   flex-direction: column;
-  gap: calc(10 * var(--u));
+  gap: calc(8 * var(--u));
 }
 
 .results-ceded-row {
@@ -975,7 +975,7 @@
 }
 
 .results-rebalance {
-  margin-top: calc(10 * var(--u));
+  margin-top: calc(8 * var(--u));
   font-size: var(--font-size-xs);
   color: var(--color-text-main);
 }
@@ -983,12 +983,14 @@
 .results-feedback-main {
   margin: 0;
   font-size: var(--font-size-sm);
+  line-height: 1.38;
   color: var(--color-text-main);
 }
 
 .results-feedback-question {
   margin: 0;
   font-size: var(--font-size-sm);
+  line-height: 1.38;
   font-weight: 700;
   color: var(--color-coral);
 }
@@ -1072,7 +1074,8 @@
   flex: 1;
   display: flex;
   flex-direction: column;
-  gap: calc(20 * var(--u));
+  gap: calc(16 * var(--u));
+  padding-top: calc(30 * var(--u));
 }
 
 .game-week-row {
@@ -1110,23 +1113,31 @@
 .game-meters-bar {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: calc(8 * var(--u));
+  padding: calc(6 * var(--u));
   background-color: var(--color-surface-white);
   border-radius: var(--radius-lg);
   box-shadow: var(--shadow-sm);
-  overflow: hidden;
 }
 
 .area-meter--game {
-  border-radius: 0;
-  padding: calc(18 * var(--u)) calc(24 * var(--u));
+  position: relative;
+  border-radius: calc(14 * var(--u));
+  padding: calc(16 * var(--u)) calc(22 * var(--u));
   background-color: var(--color-surface-white);
   border: none;
-  border-right: calc(2 * var(--u)) solid var(--color-surface-beige-2);
   gap: calc(10 * var(--u));
 }
 
-.area-meter--game:last-child {
-  border-right: none;
+.area-meter--game + .area-meter--game::before {
+  content: '';
+  position: absolute;
+  left: calc(-5 * var(--u));
+  top: 16%;
+  height: 68%;
+  width: calc(2 * var(--u));
+  background-color: var(--color-surface-beige-2);
+  pointer-events: none;
 }
 
 .area-meter--game.area-meter--risk,
@@ -1146,7 +1157,7 @@
 
 .area-meter__delta--game {
   background-color: var(--color-user-chip-bg);
-  color: var(--color-gold);
+  color: var(--color-text-main);
   border-radius: calc(6 * var(--u));
   padding: calc(2 * var(--u)) calc(8 * var(--u));
   font-size: var(--font-size-xs);
@@ -1203,11 +1214,11 @@
 .game-situation-card {
   background-color: var(--color-surface-white);
   border-radius: var(--radius-lg);
-  padding: calc(32 * var(--u));
-  min-height: calc(310 * var(--u));
+  padding: calc(28 * var(--u));
+  min-height: calc(255 * var(--u));
   display: flex;
   flex-direction: column;
-  gap: calc(44 * var(--u));
+  gap: calc(32 * var(--u));
   box-shadow: var(--shadow-sm);
   user-select: none;
   touch-action: pan-y;
@@ -1253,7 +1264,7 @@
 .game-stage-right {
   display: flex;
   flex-direction: column;
-  gap: calc(18 * var(--u));
+  gap: calc(14 * var(--u));
 }
 
 .game-option-card {
@@ -1261,12 +1272,12 @@
   text-align: left;
   border: calc(2 * var(--u)) solid transparent;
   border-radius: var(--radius-lg);
-  padding: calc(24 * var(--u));
+  padding: calc(20 * var(--u)) calc(24 * var(--u));
   background-color: var(--color-surface-beige);
   color: var(--color-text-main);
   display: flex;
   flex-direction: column;
-  gap: calc(18 * var(--u));
+  gap: calc(14 * var(--u));
   font-family: inherit;
   transition: transform var(--transition-fast), border-color var(--transition-fast),
     background-color var(--transition-fast);
@@ -1354,6 +1365,10 @@
   color: var(--color-text-main);
 }
 
+[data-contrast='high'] .game-area-chip--friends {
+  color: #FFFFFF;
+}
+
 .game-area-chip--rest {
   background-color: var(--color-area-rest);
   color: var(--color-surface-white);
@@ -1389,7 +1404,7 @@
   flex-direction: column;
   justify-content: space-between;
   gap: calc(28 * var(--u));
-  padding-top: calc(12 * var(--u));
+  padding-top: calc(34 * var(--u));
 }
 
 .game-closure-head {

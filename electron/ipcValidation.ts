@@ -78,6 +78,14 @@ export function isValidCardId(value: unknown): value is string {
   return typeof value === 'string' && CARD_ID_PATTERN.test(value);
 }
 
+/** Valida el conteo opcional de partidas completadas de un perfil (entero >= 0). */
+export function validateGamesCount(value: unknown): number {
+  if (typeof value !== 'number' || !Number.isInteger(value) || value < 0) {
+    throw new IpcValidationError('El conteo de partidas completadas debe ser un entero no negativo.');
+  }
+  return value;
+}
+
 /** Valida el identificador de usuario para `select-user` y `delete-user`. */
 export function validateUserId(payload: unknown): string {
   if (!isValidUserId(payload)) {

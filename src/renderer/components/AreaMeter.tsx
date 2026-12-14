@@ -1,16 +1,7 @@
 import React from 'react';
 import { getAreaStatus } from '../../logic';
 import { AreaId } from '../../shared/types';
-import tileAmigosUrl from '../assets/brand/tile-amigos.png';
-import tileDescansoUrl from '../assets/brand/tile-descanso.png';
-import tileEstudiosUrl from '../assets/brand/tile-estudios.png';
 import { AREA_META, getAreaStatusLabel } from '../lib/logicAdapters';
-
-const AREA_TILES: Record<AreaId, string> = {
-  studies: tileEstudiosUrl,
-  friends: tileAmigosUrl,
-  rest: tileDescansoUrl,
-};
 
 export interface AreaMeterProps {
   area: AreaId;
@@ -73,7 +64,21 @@ export function AreaMeter({
         <>
           <div className="area-meter__head">
             <div className="area-meter__identity">
-              <img className="area-meter__tile" src={AREA_TILES[area]} alt="" aria-hidden="true" />
+              <span className={`area-meter__tile area-meter__tile--${area}`} aria-hidden="true">
+                {area === 'studies' && (
+                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none">
+                    <path
+                      d="M6 4.5A2.5 2.5 0 0 1 8.5 2H19v17.5H8.5A2.5 2.5 0 0 0 6 22V4.5z"
+                      fill="#FFFFFF"
+                    />
+                    <path
+                      d="M6 19.5A2.5 2.5 0 0 1 8.5 17H19v4.5H8.5A2.5 2.5 0 0 1 6 19.5z"
+                      stroke="#FFFFFF"
+                      strokeWidth="1.5"
+                    />
+                  </svg>
+                )}
+              </span>
               <span className="area-meter__name">{meta.name}</span>
             </div>
             {hasDelta && (

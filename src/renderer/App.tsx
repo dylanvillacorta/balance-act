@@ -1,4 +1,4 @@
-import React, { useEffect, useRef } from 'react';
+import React, { useEffect, useMemo, useRef } from 'react';
 import { soundEngine } from './audio';
 import { UseAppStateOptions, useAppState } from './hooks/useAppState';
 import { GameScreen } from './screens/GameScreen';
@@ -16,12 +16,19 @@ export interface AppProps {
   stateOptions?: UseAppStateOptions;
 }
 
-const FOCUSABLE_IN_SCREEN =
-  'button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
-
 export function App({ stateOptions }: AppProps): React.ReactElement {
   const state = useAppState(stateOptions);
   const shellRef = useRef<HTMLDivElement | null>(null);
+
+  const gamesCountByUser = useMemo(() => {
+    const counts: Record<string, number> = {};
+    for (const user of state.usersData.users) {
+      if (typeof user.gamesCount === 'number') {
+        counts[user.id] = user.gamesCount;
+      }
+    }
+    return counts;
+  }, [state.usersData.users]);
 
   useEffect(() => {
     soundEngine.setConfig({
@@ -31,25 +38,19 @@ export function App({ stateOptions }: AppProps): React.ReactElement {
   }, [state.settings.audioEnabled, state.settings.audioVolume]);
 
   useEffect(() => {
-    if (state.screen === 'SPLASH' || state.screen === 'GAME') {
+    if (state.screen === 'SPLASH') {
       return;
     }
     const main = shellRef.current?.querySelector('main');
     if (!main) {
       return;
     }
-    const firstControl = main.querySelector<HTMLElement>(FOCUSABLE_IN_SCREEN);
-    if (firstControl) {
-      firstControl.focus();
-      return;
-    }
     const heading = main.querySelector<HTMLElement>('h1');
-    if (heading) {
-      if (!heading.hasAttribute('tabindex')) {
-        heading.setAttribute('tabindex', '-1');
-      }
-      heading.focus();
+    const target = heading ?? main;
+    if (!target.hasAttribute('tabindex')) {
+      target.setAttribute('tabindex', '-1');
     }
+    target.focus();
   }, [state.screen]);
 
   const renderScreen = () => {
@@ -60,7 +61,7 @@ export function App({ stateOptions }: AppProps): React.ReactElement {
         return (
           <UserSelectScreen
             users={state.usersData.users}
-            gamesCountByUser={{}}
+            gamesCountByUser={gamesCountByUser}
             serverError={state.errorMessage}
             onClearError={state.clearError}
             onSelectProfile={state.selectProfile}
