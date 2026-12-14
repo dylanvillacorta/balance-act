@@ -48,7 +48,7 @@ Las olas se ejecutan en orden. Los ítems de una misma ola pueden ir en paralelo
 
 ### Ola 4 — Cierre
 
-- [ ] **B6 · Capturas programáticas** (`scripts/capture-screenshots*`, `docs/capturas/`).
+- [x] **B6 · Capturas programáticas** (`scripts/capture-screenshots*`, `docs/capturas/`).
   *Acepta:* `pnpm docs:screenshots` genera todas las pantallas y estados sin tocar la carpeta real.
 - [x] **B7 · Empaquetado** (`electron-builder.yml`, `build/`, `tests/packaging/`).
   *Acepta:* `pnpm dist` genera instalador por usuario y portable con el ícono oficial, sin administrador y con la misma
