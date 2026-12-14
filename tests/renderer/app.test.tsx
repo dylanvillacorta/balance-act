@@ -461,4 +461,132 @@ describe('BalanceAct Renderer — Navegación, MENU y Accesibilidad', () => {
     expect(meters[1].textContent).toContain('En riesgo · bajo');
     expect(meters[2].textContent).toContain('Mínimo');
   });
+
+  it('muestra gamesCount en USER_SELECT y mueve foco inicial al encabezado (tabIndex=-1), no a botones o filas', async () => {
+    const valeria: UserProfile = {
+      ...createSampleUser('u1', 'Valeria Quispe'),
+      lastActiveAt: new Date().toISOString(),
+      gamesCount: 3,
+    };
+    const diego: UserProfile = {
+      ...createSampleUser('u2', 'Diego Salazar'),
+      lastActiveAt: new Date().toISOString(),
+      gamesCount: 0,
+    };
+
+    const { api } = createMockApi({
+      usersData: { version: 1, activeUserId: null, users: [valeria, diego] },
+    });
+    window.balanceActApi = api;
+
+    await act(async () => {
+      root.render(<App stateOptions={{ initialScreen: 'USER_SELECT' }} />);
+      await Promise.resolve();
+      await Promise.resolve();
+    });
+
+    expect(container.textContent).toContain('3 partidas');
+    expect(container.textContent).toContain('Sin partidas aún');
+
+    const h1 = container.querySelector('h1');
+    expect(h1).not.toBeNull();
+    expect(h1?.getAttribute('tabindex')).toBe('-1');
+    expect(document.activeElement).toBe(h1);
+  });
+
+  it('recorre GUIDE, ajusta volumen en SETTINGS y reanuda partida terminada en POST hasta RESULTS y detalle', async () => {
+    const user = createSampleUser('u1', 'Valeria Quispe');
+    const endedPendingPost: GameRecord = {
+      ...createSampleCompletedGame(),
+      id: 'game-pending-post',
+      status: 'in_progress',
+      endedAt: null,
+      post: null,
+    };
+
+    const { api } = createMockApi({
+      usersData: { version: 1, activeUserId: 'u1', users: [user] },
+      settingsByUser: { u1: { ...BASE_SETTINGS, hasSeenGuide: false } },
+      gamesByUser: { u1: [endedPendingPost] },
+    });
+    window.balanceActApi = api;
+
+    await act(async () => {
+      root.render(<App stateOptions={{ initialScreen: 'MENU' }} />);
+      await Promise.resolve();
+      await Promise.resolve();
+    });
+
+    // Continuar con endReason !== null entra directo en POST
+    await act(async () => {
+      findButtonByText('Continuar · Semana 11 de 16')?.click();
+    });
+
+    expect(container.querySelector('.likert-screen')).not.toBeNull();
+    expect(container.textContent).toContain('Autorreporte final');
+
+    // Responder ambas escalas Likert y enviar POST
+    const radiogroups = container.querySelectorAll('[role="radiogroup"]');
+    await act(async () => {
+      radiogroups[0].querySelectorAll('button')[3].click();
+      radiogroups[1].querySelectorAll('button')[1].click();
+    });
+    await act(async () => {
+      findButtonByText('Ver resultados')?.click();
+      await Promise.resolve();
+      await Promise.resolve();
+    });
+
+    expect(container.querySelector('.results-screen')).not.toBeNull();
+    // Sin colores hex literales en el SVG del gráfico
+    const svg = container.querySelector('.evolution-chart__svg');
+    expect(svg?.innerHTML).not.toMatch(/#[0-9a-fA-F]{3,6}/);
+
+    // Abrir detalle de resultados y verificar botones (Volver al menú izq, Volver a resultados y Jugar otra vez der)
+    await act(async () => {
+      findButtonByText('Ver detalle')?.click();
+    });
+    expect(container.querySelector('.results-detail-screen')).not.toBeNull();
+    expect(findButtonByText('Volver al menú')).toBeDefined();
+    expect(findButtonByText('Volver a resultados')).toBeDefined();
+    expect(findButtonByText('Jugar otra vez')).toBeDefined();
+
+    await act(async () => {
+      findButtonByText('Volver a resultados')?.click();
+    });
+    expect(container.querySelector('.results-screen')).not.toBeNull();
+
+    // Volver al menú -> Ajustes -> Verificar Volumen · 70 % -> Ver guía -> Completar guía
+    await act(async () => {
+      findButtonByText('Volver al menú')?.click();
+    });
+    await act(async () => {
+      findButtonByText('Ajustes')?.click();
+    });
+    expect(container.textContent).toContain('Volumen · 70 %');
+    const slider = container.querySelector('input[type="range"]') as HTMLInputElement;
+    expect(slider.disabled).toBe(false);
+
+    await act(async () => {
+      findButtonByText('Ver guía de nuevo')?.click();
+    });
+    expect(container.querySelector('.guide-screen')).not.toBeNull();
+    expect(container.textContent).toContain('OBSERVA');
+
+    await act(async () => {
+      findButtonByText('Siguiente')?.click();
+    });
+    expect(container.textContent).toContain('ELIGE');
+
+    await act(async () => {
+      findButtonByText('Siguiente')?.click();
+    });
+    expect(container.textContent).toContain('APRENDE');
+
+    await act(async () => {
+      findButtonByText('Volver a ajustes')?.click();
+      await Promise.resolve();
+    });
+    expect(container.querySelector('.settings-screen')).not.toBeNull();
+  });
 });

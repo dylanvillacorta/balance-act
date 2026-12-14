@@ -221,8 +221,9 @@ describe('GameScreen — Flujo completo, teclado, reanudación y checkpoints', (
 
     const continueBtn = container.querySelector<HTMLButtonElement>('.game-closure-footer button');
     expect(continueBtn?.textContent).toContain('Continuar');
+    expect(continueBtn?.querySelector('.kbd-badge')).toBeNull();
     await act(async () => {
-      continueBtn!.click();
+      window.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', bubbles: true }));
     });
     expect(onComplete).toHaveBeenCalledTimes(1);
     expect(onComplete.mock.calls[0][0].endReason).toBe('semester');

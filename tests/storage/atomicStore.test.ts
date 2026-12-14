@@ -407,4 +407,53 @@ describe('AtomicStore — Persistencia, perfiles y partidas', () => {
       'Usa solo letras, números, espacios, guion (-) o punto (.).'
     );
   });
+
+  it('calcula gamesCount por perfil contando solo partidas completadas sin exponer datos ni leer valores manipulados de users.json', async () => {
+    const u1 = await store.createUser('Valeria');
+    const u2 = await store.createUser('Diego');
+
+    // Valeria: 2 completadas + 1 en curso => gamesCount = 2
+    await store.selectUser(u1.id);
+    await store.saveCheckpoint(makeGame({ id: 'g-v-wip', status: 'in_progress' }));
+    await store.saveCheckpoint(
+      makeGame({
+        id: 'g-v-1',
+        status: 'completed',
+        endedAt: '2026-12-14T04:00:00.000Z',
+        post: { mood: 4, stress: 2 },
+      })
+    );
+    await store.saveCheckpoint(
+      makeGame({
+        id: 'g-v-2',
+        status: 'completed',
+        endedAt: '2026-12-14T04:10:00.000Z',
+        post: { mood: 3, stress: 3 },
+      })
+    );
+
+    // Diego: 1 en curso únicamente => gamesCount = 0
+    await store.selectUser(u2.id);
+    await store.saveCheckpoint(makeGame({ id: 'g-d-wip', status: 'in_progress' }));
+
+    // Manipular users.json con un gamesCount falso: getUsers debe ignorarlo y recalcular desde games.json
+    const usersPath = path.join(tempDir, 'users.json');
+    const rawUsers = JSON.parse(await fs.promises.readFile(usersPath, 'utf-8'));
+    rawUsers.users[0].gamesCount = 999;
+    await fs.promises.writeFile(usersPath, JSON.stringify(rawUsers, null, 2), 'utf-8');
+
+    const listed = await store.getUsers();
+    const valeria = listed.users.find((u) => u.id === u1.id);
+    const diego = listed.users.find((u) => u.id === u2.id);
+
+    expect(valeria?.gamesCount).toBe(2);
+    expect(diego?.gamesCount).toBe(0);
+    expect(valeria && 'decisions' in valeria).toBe(false);
+
+    // deleteUser devuelve los perfiles restantes con su gamesCount actualizado
+    const afterDelete = await store.deleteUser(u2.id);
+    expect(afterDelete.users).toHaveLength(1);
+    expect(afterDelete.users[0].id).toBe(u1.id);
+    expect(afterDelete.users[0].gamesCount).toBe(2);
+  });
 });
