@@ -64,5 +64,9 @@ Referencia visual aprobada proveniente del tablero de Figma **BalanceAct** (24 p
 
 ## Recursos gráficos
 
-- `src/renderer/assets/brand/`: logotipo completo (`logo.svg`, `logo.png`), fichas de área (`tile-estudios.svg`, `tile-amigos.svg`, `tile-descanso.svg`) e íconos de área (`icon-estudios.svg`, `icon-amigos.svg`, `icon-descanso.svg`).
-- `build/icon.png` y `build/icon.ico`: ícono oficial de la aplicación generado a partir de las tres fichas del logotipo sobre fondo transparente.
+- `src/renderer/assets/brand/`: recursos en PNG con fondo transparente recortados de las capturas oficiales (`01.png` y `02.png`):
+  - `logo.png`: logotipo completo (tres fichas más `BalanceAct` sobre su forma beige `#E8DCC4`).
+  - `logo-header.png`: marca pequeña del encabezado (`BalanceAct` sobre su forma beige).
+  - `tile-estudios.png`, `tile-amigos.png`, `tile-descanso.png`: fichas de las tres áreas recortadas en su porción visible.
+  - Los SVG vectoriales (logotipo, fichas e íconos de área) quedan pendientes de entrega del diseñador o de exportación desde Figma cuando la API lo permita.
+- `build/icon.png` y `build/icon.ico`: ícono oficial de la aplicación (`512×512` e `.ico` multitamaño `16`–`256`) compuesto a partir de las tres fichas recortadas sobre fondo transparente.

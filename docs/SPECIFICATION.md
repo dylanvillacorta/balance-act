@@ -113,15 +113,16 @@ La aplicación consta de **10 pantallas** (`ScreenId`). No hay mapa de sesiones:
 ```text
 SPLASH ──(~2.5 s)──▶ USER_SELECT ──(seleccionar / crear)──▶ MENU
                                                               │
-       ┌──────────────────┬───────────────────┬───────────────┤
-       ▼                  ▼                   ▼               ▼
-   [Continuar]        [Jugar]            [Ver avance]     [Ajustes]
-   (si hay en curso)      │                   │               │
-       │       (diálogo si hay partida        ▼               ▼
-       │        en curso: descartar)       RECORDS         SETTINGS
-       │                  │                                   │
-       │                  ▼                                   │
-       │            GUIDE (1.ª vez) ◀─────────────────────────┘ (Ver guía → GUIDE → SETTINGS)
+       ┌──────────────────┬─────────────────────────┬───────────────┤
+       ▼                  ▼                         ▼               ▼
+   [Continuar]     [Jugar / Nueva partida]     [Ver avance]     [Ajustes]
+   (si hay en curso)      │                         │               │
+       │       (diálogo si hay partida              ▼               ▼
+       │        en curso al pulsar              RECORDS         SETTINGS
+       │        Nueva partida: descartar)           │               │
+       │                  │                         │               │
+       │                  ▼                         │               │
+       │            GUIDE (1.ª vez) ◀───────────────┴───────────────┘ (Ver guía → GUIDE → SETTINGS)
        │                  │
        │                  ▼
        └──────────▶  PRE ──▶ GAME (hasta 16 semanas: carta → decisión → retroalimentación) ──▶ POST ──▶ RESULTS ──▶ MENU
@@ -427,7 +428,7 @@ El comando `pnpm docs:screenshots` (implementado en `scripts/capture-screenshots
 6. Métricas registradas por partida: decisiones (carta, opción, antes, cambio, después, tiempo), semanas jugadas, tiempo de partida sin pausas, tiempo medio por decisión, áreas cedidas y área más cedida, decisiones de reequilibrio y cierre; `RESULTS` y `RECORDS` las muestran.
 7. Alto contraste (`data-contrast="high"`), tamaño de texto (`normal` / `large`), `reduceMotion` (cartas, medidores y fundido) y audio con volumen (`0..1`) se aplican al instante a la propia pantalla y persisten tras reiniciar.
 8. Checkpoint por decisión y reanudación: cerrar la aplicación a mitad de una partida y volver a abrirla ofrece `Continuar` en `MENU`, retomando con la misma carta pendiente y los mismos valores (o en `POST` si la partida ya había terminado).
-9. Descartar partida en curso: pulsar `Jugar` existiendo una `in_progress` exige confirmación en diálogo modal e invoca `discardGame()`.
+9. Descartar partida en curso: pulsar `Nueva partida` existiendo una `in_progress` exige confirmación en diálogo modal e invoca `discardGame()`.
 10. Suite de tests en Vitest cubriendo lógica pura (reglas, fin, elección de cartas con semilla, métricas, reanudación, validación de perfiles), validación del mazo, aislamiento entre perfiles y escritura atómica con lock por archivo.
 11. Verificación funcional con carpeta de datos temporal en los tres escenarios: (1) desde cero, (2) con datos previos y (3) reingreso con el mismo perfil, además de `pnpm typecheck`, `pnpm test`, `pnpm build` y `pnpm docs:screenshots` en verde.
 
