@@ -29,7 +29,7 @@ Las olas se ejecutan en orden. Los ítems de una misma ola pueden ir en paralelo
 
 ### Ola 2 — Núcleo (paralelo)
 
-- [ ] **B2 · Persistencia e IPC.** Frontera: `electron/storage/`, `electron/ipcValidation.ts`, handlers en
+- [x] **B2 · Persistencia e IPC.** Frontera: `electron/storage/`, `electron/ipcValidation.ts`, handlers en
   `electron/main.ts`, `electron/preload.ts`, `tests/storage/`.
   *Acepta:* tests con carpeta temporal en los tres escenarios, aislamiento entre perfiles, argumentos inválidos rechazados.
 - [ ] **B3 · Lógica pura, mazo y retroalimentación.** Frontera: `src/logic/` salvo `profileName.ts`,
