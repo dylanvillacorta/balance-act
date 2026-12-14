@@ -319,8 +319,9 @@ Reglas de monitoreo:
 | :--- | :--- |
 | [`README.md`](README.md) | Descripción ejecutiva: qué es y para qué sirve. Sin detalles técnicos. |
 | [`docs/SPECIFICATION.md`](docs/SPECIFICATION.md) | Todo lo técnico y funcional: stack y dependencias aprobadas, pantallas, reglas, datos, persistencia, convenciones de código y empaquetado. |
-| `docs/BACKLOG.md` | Backlog con un sprint. **Aún no existe:** se crea al planificar el sprint. Cada ítem se marca como completado en la misma rama que lo integra; con todos completados se prepara el release (§3). |
-| [`docs/wireframe/wireframe-balanceact.html`](docs/wireframe/wireframe-balanceact.html) | Flujo e interfaz funcional. Manda sobre la especificación hasta que exista el diseño oficial del diseñador. |
+| `docs/BACKLOG.md` | Backlog con un sprint. Cada ítem se marca como completado en la misma rama que lo integra; con todos completados se prepara el release (§3). |
+| [`docs/diseno/`](docs/diseno/README.md) | Diseño oficial de Figma (24 pantallas, paleta, tipografía y recursos). Manda en estética y disposición. |
+| [`docs/wireframe/wireframe-balanceact.html`](docs/wireframe/wireframe-balanceact.html) | Referencia de flujo e interfaz funcional en lo que no contradiga al diseño oficial. |
 
 La estética (colores, tipografía, iconos, ilustraciones de las cartas) la define el diseñador externo: ningún agente la
 inventa. Los textos y efectos de las cartas son contenido del equipo de programación.

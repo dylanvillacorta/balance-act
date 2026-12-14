@@ -1,6 +1,6 @@
 # Especificación Técnica y Funcional — BalanceAct
 
-> Única fuente de verdad técnica y funcional de **BalanceAct**. El flujo e interfaz funcional están alineados con [wireframe-balanceact.html](wireframe/wireframe-balanceact.html), que prevalece ante cualquier divergencia funcional mientras no exista el diseño visual definitivo. La estética (colores, tipografía, íconos, diseño de las cartas y sus ilustraciones) la define el diseñador externo. Las decisiones que no venían dadas por el contexto están marcadas y reunidas en [§16 Supuestos para revisar](#16-supuestos-para-revisar).
+> Única fuente de verdad técnica y funcional de **BalanceAct**. El diseño oficial en [`docs/diseno/`](diseno/README.md) manda en estética y disposición; el [wireframe-balanceact.html](wireframe/wireframe-balanceact.html) queda como referencia de flujo e interfaz funcional en lo que no contradiga al diseño oficial. Las decisiones que no venían dadas por el contexto están marcadas y reunidas en [§16 Supuestos para revisar](#16-supuestos-para-revisar).
 
 ---
 
@@ -49,9 +49,10 @@ Las siguientes dependencias y versiones mayores (alineadas con TheirView y Trace
 | Lenguaje | `typescript` | `^5.5.2` (v5, modo estricto) | Tipado estricto en main, preload, lógica y renderer |
 | Testing | `vitest`, `jsdom` | `^2.0.0` (v2) / `^24.1.0` (v24) | Pruebas unitarias y de persistencia |
 | Tipos auxiliares | `@types/node`, `@types/react`, `@types/react-dom` | `^20.14.0` / `^18.3.x` | Definiciones de tipos |
+| Tipografía | `Poppins` (`400` y `700`) | Local (OFL) | Tipografía oficial en `src/renderer/assets/fonts/` |
 | Gestor de paquetes | `pnpm` | Único permitido | Prohibido `npm` o `yarn` y sus lockfiles |
 
-Las ilustraciones, íconos y el logo que entrega el diseñador se empaquetan localmente dentro del bundle, sin dependencias de red ni CDN.
+Los íconos, fichas y el logo que entrega el diseñador, así como las fuentes `Poppins`, se empaquetan localmente dentro del bundle, sin dependencias de red ni CDN.
 
 ---
 
@@ -62,6 +63,7 @@ balance-act/
 ├── build/                      # Ícono oficial y recursos de empaquetado
 ├── docs/
 │   ├── SPECIFICATION.md        # Esta especificación técnica y funcional
+│   ├── diseno/                 # Diseño oficial de Figma (24 pantallas y README)
 │   ├── capturas/               # Capturas PNG generadas por pnpm docs:screenshots
 │   └── wireframe/              # Wireframe HTML de referencia funcional y su prompt
 ├── electron/
@@ -78,15 +80,17 @@ balance-act/
 │   ├── shared/
 │   │   ├── types.ts            # Contratos globales de datos e IPC
 │   │   ├── ipcChannels.ts      # Constantes de canales IPC
-│   │   ├── deck.ts             # Mazo de 24 cartas: textos, efectos y referencia a su ilustración
+│   │   ├── deck.ts             # Mazo de 24 cartas: textos y efectos
 │   │   └── feedback.ts         # Textos de retroalimentación formativa por caso
 │   ├── logic/                  # Lógica pura (sin Electron ni DOM)
 │   └── renderer/
 │       ├── main.tsx            # Entrypoint React 18
 │       ├── App.tsx             # Orquestador de las 10 pantallas
-│       ├── assets/             # Ilustraciones, íconos y logo entregados por el diseñador
+│       ├── assets/
+│       │   ├── brand/          # Logotipo, fichas e íconos de área oficiales
+│       │   └── fonts/          # Tipografía local Poppins (Regular, Bold y OFL)
 │       ├── audio/              # Motor de efectos sonoros
-│       ├── components/         # Componentes reutilizables (BackButton, AreaMeter, Card, diálogos)
+│       ├── components/         # Componentes reutilizables (AreaMeter, Card, diálogos)
 │       ├── hooks/              # Hooks de estado global sincronizado con IPC
 │       ├── screens/            # Las 10 pantallas de la aplicación
 │       └── styles/             # Tokens CSS y reglas de alto contraste / texto grande
@@ -123,20 +127,20 @@ SPLASH ──(~2.5 s)──▶ USER_SELECT ──(seleccionar / crear)──▶ 
        └──────────▶  PRE ──▶ GAME (hasta 16 semanas: carta → decisión → retroalimentación) ──▶ POST ──▶ RESULTS ──▶ MENU
 ```
 
-- **Sin callejones sin salida:** las pantallas secundarias (`GUIDE`, `SETTINGS`, `RECORDS`) incluyen un `BackButton` arriba a la izquierda para regresar a `MENU` (o a `SETTINGS` cuando `GUIDE` se abrió desde allí). `PRE` tiene `Volver al menú`.
+- **Sin callejones sin salida:** cada pantalla secundaria (`GUIDE`, `SETTINGS`, `RECORDS`, `PRE`) sale por los botones que muestra el diseño (`Volver al menú`, `Volver a la lista`, `Omitir`) además de `Escape` (regresando a `MENU`, o a `SETTINGS` cuando `GUIDE` se abrió desde allí).
 
 | `ScreenId` | Propósito y comportamiento clave |
 | :--- | :--- |
-| `SPLASH` | Logotipo centrado de `BalanceAct` con fundido breve (respeta `reduceMotion` y `prefers-reduced-motion`). Sin botones; avanza automáticamente a `USER_SELECT` tras ~2.5 s. En paralelo precarga por IPC usuarios, perfil activo, ajustes e historial; ante cualquier fallo usa valores por defecto sin bloquear el arranque. |
-| `USER_SELECT` | Lista perfiles locales aislados (nombre y última actividad) con botón eliminar por ícono y `aria-label`. Campo único «Ingresar o crear perfil» (máx. 32 caracteres; botón deshabilitado si está vacío o inválido): alterna entre `Ingresar` (si coincide) y `Crear perfil` (nuevo). Seleccionar con clic, `Enter` o `Espacio` lleva a `MENU`. Eliminar abre diálogo modal (`role="dialog"`, `aria-modal="true"`, `aria-labelledby`, foco atrapado, cierre con `Escape`); si se elimina el perfil activo, ajustes e historial vuelven a valores por defecto. |
-| `MENU` | Botón superior izquierdo `Cambiar usuario` con el nombre del perfil activo. Marca `BalanceAct` centrada y una fila única centrada de botones cuadrados con ícono: `Continuar` (visible y destacado solo si existe partida `in_progress`, con la línea «Semana N de 16»), `Jugar`, `Ver avance` y `Ajustes`. Si hay partida en curso, `Jugar` abre el diálogo de descarte. Incluye el aviso de alcance no clínico. |
-| `GUIDE` | Guía de 3 pasos (`Paso N de 3`) con `Anterior`, `Siguiente` / `Empezar`, `Omitir` y `BackButton`: (1) las tres áreas, su rango y la zona de riesgo; (2) la carta, las dos opciones y las pistas de dirección; (3) cómo termina la partida (extremos y semestre completo) y qué se muestra al final. Al finalizar u omitir por primera vez marca `hasSeenGuide = true` y avanza a `PRE`; si se abrió desde `SETTINGS`, regresa a `SETTINGS`. |
-| `SETTINGS` | Ajustes por perfil aplicados y guardados al instante (sin botón guardar): **Alto contraste**, **Tamaño de texto** (`normal` / `large`), **Reducir movimiento**, **Sonido** (interruptor) y **Volumen** (deslizador `0..1` con `aria-label`, deshabilitado con el sonido apagado), **Ver guía de nuevo** y **Vista previa en vivo** (carta de ejemplo con los tres medidores, que refleja al instante contraste y tamaño de texto). Botón `Volver al menú`. Sin ajustes propios (ver §7). |
-| `RECORDS` | Historial del perfil activo: resumen acumulado («área que más cediste en tus partidas», con conteo por área) y tabla con fecha, estado (`COMPLETADA` / `EN CURSO`), semanas jugadas sobre 16, cierre (área y extremo, o semestre completo), área más cedida, tiempo de partida y variación de ánimo y estrés (`—` si aún no hay post). Seleccionar una fila (clic, `Enter` o `Espacio`) muestra el detalle por semana (`Semana`, `Situación`, `Opción elegida`, `Cambios`, `Valores tras decidir`, `Tiempo de decisión`). Sin exportación de archivos. |
+| `SPLASH` | Logotipo centrado de `BalanceAct`, barra de carga y texto `Cargando perfiles y ajustes de este equipo...` con fundido breve (respeta `reduceMotion` y `prefers-reduced-motion`). Sin botones; avanza automáticamente a `USER_SELECT` tras ~2.5 s. En paralelo precarga por IPC usuarios, perfil activo, ajustes e historial; ante cualquier fallo usa valores por defecto sin bloquear el arranque. |
+| `USER_SELECT` | Lista perfiles locales aislados (avatar, nombre, última actividad y botón eliminar por ícono con `aria-label`). Panel `Ingresar o crear perfil` (máx. 32 caracteres; botón deshabilitado si está vacío o inválido): alterna entre `Ingresar` (si coincide) y `Crear perfil` (nuevo). Seleccionar con clic, `Enter` o `Espacio` lleva a `MENU`. Eliminar abre diálogo modal `Eliminar perfil` (`role="dialog"`, `aria-modal="true"`, `aria-labelledby`, foco atrapado, cierre con `Escape`); si se elimina el perfil activo, ajustes e historial vuelven a valores por defecto. |
+| `MENU` | Marca arriba a la izquierda, chip `Usuario · nombre` arriba a la derecha (botón `Cambiar usuario`), etiqueta `VIDA UNIVERSITARIA`, titular `Tu semestre, a tu ritmo.`, botón principal ancho (`Continuar · Semana N de 16` si hay partida `in_progress`, o `Jugar · Empezar semestre` si no hay), fila de botones secundarios (con partida: `Nueva partida`, `Ver avance`, `Ajustes`; sin partida: `Ver avance`, `Ajustes`, `Ver guía`), panel `TU SEMESTRE` con las 16 semanas y la actual resaltada, y aviso no clínico. `Nueva partida` con partida en curso abre el diálogo de descarte (`Continuar la partida` / `Descartar y empezar`). |
+| `GUIDE` | Guía de 3 pasos (`OBSERVA`, `ELIGE`, `APRENDE`) con `Anterior`, `Siguiente` / `Empezar` y `Omitir`: (1) las tres áreas, su rango y la zona de riesgo; (2) la carta, las dos opciones y las pistas de dirección; (3) cómo termina la partida (extremos y semestre completo) y qué se muestra al final. Al finalizar u omitir por primera vez marca `hasSeenGuide = true` y avanza a `PRE`; si se abrió desde `SETTINGS`, regresa a `SETTINGS`. |
+| `SETTINGS` | Ajustes por perfil aplicados y guardados al instante (sin botón guardar): **Sonido** (interruptor y deslizador de volumen `0..1` con `aria-label`, deshabilitado con el sonido apagado), **Alto contraste** con **Tamaño de texto** (`Normal` o `Grande`), **Reducir movimiento**, panel `¿Necesitas un repaso?` con **Ver guía de nuevo**, nota `Se guarda al instante en este perfil` y botón `Volver al menú`. Los ajustes se aplican al instante a la propia pantalla. Sin ajustes propios (ver §7). |
+| `RECORDS` | Historial del perfil activo: frase resumen, tres tarjetas de conteo por área ordenadas de mayor a menor y tabla (`Fecha`, `Estado`, `Semanas`, `Cierre`, `Más cedida`, `Tiempo`, `Ánimo`, `Estrés`; `—` si aún no hay post). Seleccionar una fila (clic, `Enter` o `Espacio`) muestra el detalle con chips de cierre, ánimo y estrés, tabla por semana (`Sem.`, `Situación`, `Opción elegida`, `Cambios` con E, A y D, `Tras decidir`, `Decisión`) y botón `Volver a la lista`. Sin exportación de archivos. |
 | `PRE` | Dos escalas Likert obligatorias de 1 a 5: `Estado de ánimo` y `Nivel de estrés`. Botón `Empezar semestre` (`Enter`) deshabilitado hasta responder ambas; botón `Volver al menú`. Al confirmar se crea la partida, se elige la primera carta y se guarda un checkpoint. |
-| `GAME` | Pantalla central de juego, con tres zonas fijas: (1) barra superior con `Semana N de 16`, sonido y `Pausar y salir al menú`; (2) fila de tres **medidores** (ícono, nombre, valor `N / 100`, barra con marcas de zona de riesgo y estado textual `Equilibrio` / `En riesgo · bajo` / `En riesgo · alto`); (3) la **carta** centrada (ilustración, situación) con las dos **opciones** debajo, cada una con su texto y sus pistas de dirección por área. Elegir con clic en una opción, arrastrando la carta hacia el lado de la opción (con el mouse, como alternativa), con `←` / `→` o con `Tab` + `Enter`. Tras elegir, la **retroalimentación inmediata** reemplaza las opciones en el mismo lugar: opción elegida, cambio con magnitud por área (p. ej. `Estudios +10 · Amigos −5 · Descanso −10`), medidores actualizados y botón `Siguiente semana` (`Enter` / `Espacio`). Si la decisión lleva un área a un extremo o completa la semana 16, el botón pasa a `Ver cierre` y se muestra el estado de fin de partida (§5) antes de `POST`. Al aplicar cada decisión invoca `saveCheckpoint`. |
-| `POST` | Dos escalas Likert obligatorias de 1 a 5: `Estado de ánimo` y `Nivel de estrés`, con una línea que recuerda cómo terminó la partida. Botón `Ver resultados` (`Enter`) habilitado al responder ambas; marca la partida como `completed`. |
-| `RESULTS` | Retroalimentación de la partida: cuatro tarjetas (`Semanas sostenidas` sobre 16, `Cierre`, `Tiempo de partida`, `Tiempo medio por decisión`), valores finales de las tres áreas, **áreas cedidas** (conteo por área y cuál fue la más frecuente), evolución de las tres áreas semana a semana, texto formativo (§5) con una pregunta de reflexión, variación inicial → final de ánimo y estrés, tabla de decisiones y botones `Jugar otra vez` y `Volver al menú`. |
+| `GAME` | Pantalla central de juego: (1) barra superior con marca, botón circular de sonido y `Pausar y salir al menú` (sin diálogo, sale directo guardando); (2) título `Semana N de 16` con 16 cuadros de progreso; (3) fila de tres **medidores** (nombre, valor, barra del color del área con dos marcas de zona de riesgo, `0` y `100`, estado `Equilibrio`, `En riesgo · bajo`, `En riesgo · alto`, `Mínimo` o `Máximo`; el medidor en riesgo o extremo se tiñe); (4) **carta** a la izquierda con etiqueta `SITUACIÓN DE LA SEMANA` y **opciones** `A` (tecla `←`) y `B` (`→`) a la derecha con un chip por área con nombre y flecha (expone el texto `sube`, `baja` o `igual` para lectores de pantalla) y la leyenda `Las flechas indican si cada área sube, baja o se mantiene.`; aviso textual bajo la carta cuando un área está en riesgo (p. ej. `Descanso está cerca del mínimo.`). Elegir con clic, arrastrando la carta, `←` / `→` o `Tab` + `Enter`. Tras elegir: la opción elegida muestra la insignia `ELEGIDA` y la línea `Estudios +10 = 65 | Amigos -10 = 30 | Descanso +0 = 30`, la otra se atenúa sin chips, cada medidor muestra el chip de cambio, el botón superior pasa a `Salir al menú` y el botón inferior es `Siguiente semana`, `Ver cierre` (si se llegó a un extremo) o `Ver resumen del semestre` (semana 16). El cierre es un estado de `GAME` con etiqueta `MOMENTO DE REFLEXIONAR` o `SEMESTRE COMPLETO`, titular (`Descanso llegó al mínimo.`, `Amigos llegó al máximo.`, `¡Completaste el semestre!`), texto formativo breve, los tres medidores finales y botón `Continuar` hacia `POST`. Al aplicar cada decisión invoca `saveCheckpoint`. |
+| `POST` | Titular `Partida terminada en la semana N: área llegó al mínimo` (o `Semestre completo`), y dos escalas Likert obligatorias de 1 a 5: `Estado de ánimo` y `Nivel de estrés`. Botón `Ver resultados` (`Enter`) habilitado al responder ambas; marca la partida como `completed`. |
+| `RESULTS` | Retroalimentación de la partida: tres tarjetas (`N/16 semanas sostenidas` con insignia de cierre, `tiempo de partida`, `tiempo medio por decisión`), gráfico de evolución por semana con las tres áreas y líneas de zona de riesgo en `20` y `80`, barras de veces que una decisión hizo bajar cada área con decisiones de reequilibrio, panel `Retroalimentación` con la pregunta `Para pensar`, y botones `Volver al menú`, `Ver detalle` (abre la subvista con `Ánimo` y `Estrés` inicial a final y la tabla de decisiones) y `Jugar otra vez` (`Enter`). |
 
 ---
 
@@ -162,7 +166,7 @@ SPLASH ──(~2.5 s)──▶ USER_SELECT ──(seleccionar / crear)──▶ 
 
 ### Contenido de las cartas
 
-Los textos (situación y opciones) y los efectos de las 24 cartas los redacta el equipo de programación y conviene que los revise el docente o el cliente. Cada carta referencia una ilustración por identificador (`illustrationId`) que entrega el diseñador; varias cartas pueden compartir ilustración. Situaciones breves (máx. 140 caracteres) y opciones cortas (máx. 48 caracteres), en segunda persona y sin juicios de valor.
+Los textos (situación y opciones) y los efectos de las 24 cartas los redacta el equipo de programación y conviene que los revise el docente o el cliente. La carta se presenta como un panel de texto con la etiqueta `SITUACIÓN DE LA SEMANA`, sin ilustraciones. Situaciones breves (máx. 140 caracteres) y opciones cortas (máx. 48 caracteres), en segunda persona y sin juicios de valor.
 
 ---
 
@@ -190,8 +194,7 @@ Todos los ajustes se aplican al instante en toda la aplicación y se persisten a
 | **Sonido y volumen** | `audioEnabled: boolean`, `audioVolume: number` (`0..1`) | Silencia o activa los efectos sonoros (sincronizado con el control de la barra de juego) y gradúa el volumen; el deslizador se deshabilita cuando el sonido está apagado. |
 | **Ver guía de nuevo** | Acción | Abre `GUIDE` y regresa a `SETTINGS` al completar o pulsar volver. |
 
-- **Vista previa en Ajustes:** tarjeta en vivo con una carta de ejemplo y los tres medidores que refleja de inmediato los cambios de alto contraste y tamaño de texto.
-- **Sin ajustes propios:** no se agregan ajustes específicos del juego. Las pistas de dirección forman parte de las reglas y no se pueden ocultar, para que las partidas de un perfil sean comparables entre sí.
+- **Sin ajustes propios:** no se agregan ajustes específicos del juego. Las pistas de dirección forman parte de las reglas y no se pueden ocultar, para que las partidas de un perfil sean comparables entre sí. Los ajustes se aplican al instante a la propia pantalla de `SETTINGS`.
 
 ---
 
@@ -254,7 +257,6 @@ export interface CardDefinition {
   id: string;              // p. ej. 'c01'
   tier: 1 | 2 | 3;
   situation: string;       // máx. 140 caracteres
-  illustrationId: string;  // recurso entregado por el diseñador
   left: CardOption;
   right: CardOption;
 }
@@ -417,13 +419,13 @@ El comando `pnpm docs:screenshots` (implementado en `scripts/capture-screenshots
 
 ## 14. Criterios de aceptación
 
-1. Navegación completa entre las 10 pantallas sin callejones sin salida; toda pantalla secundaria cuenta con `BackButton` hacia `MENU` (o `SETTINGS` si `GUIDE` viene de allí).
+1. Navegación completa entre las 10 pantallas sin callejones sin salida; cada pantalla secundaria sale por los botones que muestra el diseño (`Volver al menú`, `Volver a la lista`, `Omitir`) además de `Escape`.
 2. Creación, selección y eliminación de perfiles por nombre o código de estudiante con validación de caracteres permitidos (`1..32`, letras con tildes/`ñ`, dígitos, espacios, `-` y `.`) y coincidencia sin distinguir mayúsculas.
 3. Aislamiento total entre perfiles: cambiar de perfil carga sus propios ajustes e historial sin contaminar otros perfiles.
 4. Reglas del juego: áreas en `0..100` empezando en `50`; cada decisión aplica su efecto acotado; la partida termina al llegar un área a `0` o `100` o al completar 16 semanas; ninguna carta se repite en una partida y el tramo corresponde a la semana.
 5. Pistas de dirección visibles antes de elegir, sin magnitud; retroalimentación inmediata con magnitud por área tras elegir; zona de riesgo indicada con texto.
 6. Métricas registradas por partida: decisiones (carta, opción, antes, cambio, después, tiempo), semanas jugadas, tiempo de partida sin pausas, tiempo medio por decisión, áreas cedidas y área más cedida, decisiones de reequilibrio y cierre; `RESULTS` y `RECORDS` las muestran.
-7. Alto contraste (`data-contrast="high"`), tamaño de texto (`normal` / `large`), `reduceMotion` (cartas, medidores y fundido) y audio con volumen (`0..1`) se aplican al instante, se reflejan en la vista previa de `SETTINGS` y persisten tras reiniciar.
+7. Alto contraste (`data-contrast="high"`), tamaño de texto (`normal` / `large`), `reduceMotion` (cartas, medidores y fundido) y audio con volumen (`0..1`) se aplican al instante a la propia pantalla y persisten tras reiniciar.
 8. Checkpoint por decisión y reanudación: cerrar la aplicación a mitad de una partida y volver a abrirla ofrece `Continuar` en `MENU`, retomando con la misma carta pendiente y los mismos valores (o en `POST` si la partida ya había terminado).
 9. Descartar partida en curso: pulsar `Jugar` existiendo una `in_progress` exige confirmación en diálogo modal e invoca `discardGame()`.
 10. Suite de tests en Vitest cubriendo lógica pura (reglas, fin, elección de cartas con semilla, métricas, reanudación, validación de perfiles), validación del mazo, aislamiento entre perfiles y escritura atómica con lock por archivo.
@@ -433,13 +435,12 @@ El comando `pnpm docs:screenshots` (implementado en `scripts/capture-screenshots
 
 ## 15. Decisiones tomadas
 
-1. **Sin 3D ni zona generada por el programa:** toda la parte visual (cartas, ilustraciones, medidores, íconos, logo) la diseña el diseñador; el equipo de programación arma las pantallas, redacta el contenido de las cartas y hace que todo funcione.
+1. **Estética oficial en `docs/diseno/`:** toda la parte visual (paleta, tipografía `Poppins`, íconos, fichas, logo y disposición) sigue el diseño oficial de Figma; el equipo de programación arma las pantallas, redacta el contenido de las cartas y hace que todo funcione.
 2. **Ambos extremos terminan la partida:** `0` y `100` cierran la partida y se describen con el mismo tono; no hay extremo "bueno".
 3. **Persistencia por decisión (`saveCheckpoint`):** se invoca al crear la partida y al aplicar cada decisión, guardando también la siguiente carta elegida.
 4. **Descarte de partida en IPC (`discardGame`):** se agrega `discardGame(): Promise<GameRecord[]>` a `window.balanceActApi`; iniciar una partida nueva con otra en curso exige confirmación explícita en diálogo modal.
 5. **Sin mapa de sesiones:** la partida es corta y se inicia desde `MENU`; la primera vez pasa por `GUIDE`.
-6. **Vista previa en `SETTINGS`:** carta de ejemplo con los tres medidores que refleja al instante el contraste y el tamaño de texto.
-7. **Ajuste de movimiento (`reduceMotion`):** afecta la entrada y salida de cartas, la animación de los medidores y el fundido de `SPLASH`, respetando además `prefers-reduced-motion`.
+6. **Ajuste de movimiento (`reduceMotion`):** afecta la entrada y salida de cartas, la animación de los medidores y el fundido de `SPLASH`, respetando además `prefers-reduced-motion`.
 
 ---
 
@@ -459,6 +460,8 @@ Decisiones tomadas sin consulta, con la opción más conservadora y pedagógicam
 10. **Decisiones de reequilibrio** como indicador de anticipación, mostrado sin calificar.
 11. **Autorreportes de ánimo y estrés** (1–5) al inicio y al final de cada partida, por coherencia con la familia de productos, aunque el contexto de BalanceAct no los menciona.
 12. **Elección por botón, teclado o arrastre:** como en la propuesta, la carta también se puede arrastrar con el mouse hacia una opción; el arrastre es siempre opcional y con `reduceMotion` la carta no se anima.
-13. **Ilustraciones:** una por carta como máximo, reutilizables entre cartas; las dibuja el diseñador.
+13. **Sin ilustraciones en las cartas:** el diseño oficial presenta la carta como panel de texto con la etiqueta `SITUACIÓN DE LA SEMANA`.
 14. **Textos de cartas y retroalimentación** redactados por el equipo de programación y pendientes de revisión del docente o cliente.
 15. **Sin ajustes propios** del juego; solo los ajustes clásicos.
+16. **Botón de cierre en semana 16 (`Continuar`):** en la captura `20.png` el diseño dice `Siguiente semestre`; se usa `Continuar` hacia `POST` por claridad.
+17. **Alto contraste:** el diseñador no lo definió; se deriva de la paleta oficial con contraste AA o mejor.
