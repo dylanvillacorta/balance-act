@@ -354,13 +354,6 @@
   color: var(--color-text-main);
 }
 
-.menu-disclaimer {
-  margin: 0;
-  font-size: var(--font-size-xs);
-  color: var(--color-text-secondary);
-  line-height: 1.45;
-}
-
 /* SETTINGS (07.png) */
 .settings-layout {
   display: grid;
