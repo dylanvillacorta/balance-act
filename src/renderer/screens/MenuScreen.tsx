@@ -126,12 +126,6 @@ export function MenuScreen({
               })}
             </div>
           </div>
-
-          <p className="menu-disclaimer">
-            Herramienta de entrenamiento y reflexión.
-            <br />
-            No es una prueba clínica y no hay una prioridad correcta.
-          </p>
         </section>
       </div>
 
