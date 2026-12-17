@@ -88,7 +88,7 @@ export function MenuScreen({
                   Ver avance
                 </button>
                 <button type="button" className="btn btn-purple" onClick={onOpenSettings}>
-                  Ajustes
+                  Configuración
                 </button>
               </>
             ) : (
@@ -97,10 +97,10 @@ export function MenuScreen({
                   Ver avance
                 </button>
                 <button type="button" className="btn btn-purple" onClick={onOpenSettings}>
-                  Ajustes
+                  Configuración
                 </button>
                 <button type="button" className="btn btn-coral-sm" onClick={onOpenGuide}>
-                  Ver guía
+                  Instrucciones
                 </button>
               </>
             )}
@@ -126,12 +126,6 @@ export function MenuScreen({
               })}
             </div>
           </div>
-
-          <p className="menu-disclaimer">
-            Herramienta de entrenamiento y reflexión.
-            <br />
-            No es una prueba clínica y no hay una prioridad correcta.
-          </p>
         </section>
       </div>
 

@@ -267,8 +267,8 @@ describe('BalanceAct Renderer — Navegación, MENU y Accesibilidad', () => {
 
     expect(findButtonByText('Jugar · Empezar semestre')).toBeDefined();
     expect(findButtonByText('Ver avance')).toBeDefined();
-    expect(findButtonByText('Ajustes')).toBeDefined();
-    expect(findButtonByText('Ver guía')).toBeDefined();
+    expect(findButtonByText('Configuración')).toBeDefined();
+    expect(findButtonByText('Instrucciones')).toBeDefined();
     expect(findButtonByText('Nueva partida')).toBeUndefined();
 
     // Ahora con partida en curso en semana 6 (siguiente semana 7)
@@ -293,7 +293,7 @@ describe('BalanceAct Renderer — Navegación, MENU y Accesibilidad', () => {
     expect(findButtonByText('Continuar · Semana 7 de 16')).toBeDefined();
     const newGameBtn = findButtonByText('Nueva partida');
     expect(newGameBtn).toBeDefined();
-    expect(findButtonByText('Ver guía')).toBeUndefined();
+    expect(findButtonByText('Instrucciones')).toBeUndefined();
 
     // Pulsar Nueva partida abre diálogo modal y Descartar y empezar llama discardGame
     await act(async () => {
@@ -561,14 +561,14 @@ describe('BalanceAct Renderer — Navegación, MENU y Accesibilidad', () => {
       findButtonByText('Volver al menú')?.click();
     });
     await act(async () => {
-      findButtonByText('Ajustes')?.click();
+      findButtonByText('Configuración')?.click();
     });
     expect(container.textContent).toContain('Volumen · 70 %');
     const slider = container.querySelector('input[type="range"]') as HTMLInputElement;
     expect(slider.disabled).toBe(false);
 
     await act(async () => {
-      findButtonByText('Ver guía de nuevo')?.click();
+      findButtonByText('Ver instrucciones de nuevo')?.click();
     });
     expect(container.querySelector('.guide-screen')).not.toBeNull();
     expect(container.textContent).toContain('OBSERVA');
@@ -584,7 +584,7 @@ describe('BalanceAct Renderer — Navegación, MENU y Accesibilidad', () => {
     expect(container.textContent).toContain('APRENDE');
 
     await act(async () => {
-      findButtonByText('Volver a ajustes')?.click();
+      findButtonByText('Volver a configuración')?.click();
       await Promise.resolve();
     });
     expect(container.querySelector('.settings-screen')).not.toBeNull();

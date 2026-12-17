@@ -32,7 +32,7 @@ export function SettingsScreen({
 
   return (
     <main className="screen settings-screen">
-      <ScreenHeader title="Ajustes" />
+      <ScreenHeader title="Configuración" />
 
       <div className="screen-content settings-layout">
         <div className="settings-left">
@@ -101,14 +101,14 @@ export function SettingsScreen({
         <aside className="settings-guide-card">
           <h2 className="settings-guide-card__title">¿Necesitas un repaso?</h2>
           <p className="settings-guide-card__body">
-            Vuelve a la guía rápida antes de tomar tu próxima decisión.
+            Vuelve a las instrucciones antes de tomar tu próxima decisión.
           </p>
           <button
             type="button"
             className="btn btn-dark btn-dark--white settings-guide-card__btn"
             onClick={onOpenGuide}
           >
-            Ver guía de nuevo
+            Ver instrucciones de nuevo
           </button>
         </aside>
       </div>
