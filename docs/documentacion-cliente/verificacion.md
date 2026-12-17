@@ -1,10 +1,10 @@
-# Verificación técnica — BalanceAct v0.1.1
+# Verificación técnica — BalanceAct v0.1.2
 
-Registro de la compilación, las pruebas automatizadas y la compilación documental de la versión `0.1.1`.
+Registro de la compilación, las pruebas automatizadas y la compilación documental de la versión `0.1.2`.
 
 ## 1. Verificación del código fuente (`balance-act`)
 
-Comandos ejecutados sobre el árbol de trabajo (`0.1.1`):
+Comandos ejecutados sobre el árbol de trabajo (`0.1.2`):
 
 | Verificación | Comando | Resultado | Detalle observado |
 | :--- | :--- | :--- | :--- |
@@ -12,7 +12,7 @@ Comandos ejecutados sobre el árbol de trabajo (`0.1.1`):
 | Tipos TypeScript | `pnpm typecheck` | Correcto (código de salida `0`) | `tsc --noEmit` y `tsc -p tsconfig.electron.json --noEmit` sin errores. |
 | Pruebas automatizadas | `pnpm test` | Correcto (código de salida `0`) | Vitest v2.1.9 (`vitest run`): **12 archivos de prueba aprobados (12/12)** y **126 pruebas aprobadas (126/126)**. |
 | Compilación de producción | `pnpm build` | Correcto (código de salida `0`) | Vite v5.4.21 generó `dist/` (74 módulos transformados), `dist-electron/electron/preload.js` (2 módulos transformados) y `dist-electron/package.json`. |
-| Capturas programáticas | `pnpm docs:screenshots` | Correcto (código de salida `0`) | Generadas las 26 capturas en `docs/capturas/` usando perfil temporal aislado. |
+| Capturas programáticas | `pnpm docs:screenshots` | Vigentes (no regeneradas en esta rama; verificadas visualmente en `docs/capturas/`) | Las 26 capturas en `docs/capturas/` corresponden a `v0.1.2` (sin aviso de alcance en el menú). |
 
 ## 2. Compilación de los documentos LaTeX (`docs/documentacion-cliente/`)
 
@@ -27,8 +27,8 @@ xelatex -interaction=nonstopmode -file-line-error -output-directory=build main.t
 
 | Documento | Submódulo / Rama | Páginas | Estado del `.log` y revisión visual del PDF |
 | :--- | :--- | :--- | :--- |
-| Memoria Descriptiva | `Memoria_Descriptiva` (`balance-act`) | 28 | Código de salida `0`; 0 errores, 0 citas ni referencias indefinidas, 0 figuras faltantes, 0 caracteres faltantes, 0 cajas *Overfull*. Portada (`Diciembre -- 2026`), índice con nombres fijos, 26 figuras, 5 listados, tabla de derechos de autor, conclusiones y bibliografía revisados. |
-| Manual de Usuario | `Manual_de_Usuario` (`balance-act`) | 21 | Código de salida `0`; 0 errores, 0 citas ni referencias indefinidas, 0 figuras faltantes, 0 caracteres faltantes, 0 cajas *Overfull*. Portada (`Diciembre -- 2026`), índice con nombres fijos y 26 figuras revisados. |
-| Código Fuente | `Code` (`balance-act`) | 103 | Código de salida `0`; 0 errores, 0 referencias indefinidas, 0 caracteres faltantes, 0 cajas *Overfull*. Portada (`Diciembre -- 2026`), índice con orden y nombres homogéneos y listados de los 47 archivos funcionales revisados. |
+| Memoria Descriptiva | `Memoria_Descriptiva` (`balance-act`) | 28 | Código de salida `0`; 0 errores, 0 citas ni referencias indefinidas, 0 figuras faltantes, 0 caracteres faltantes, 0 cajas *Overfull*. Portada (`Diciembre -- 2026`), versión `0.1.2` en el texto, menú sin aviso de alcance no clínico, 26 figuras (fig-04, fig-05 y fig-06 actualizadas), 5 listados, tabla de derechos de autor, conclusiones y bibliografía revisados. |
+| Manual de Usuario | `Manual_de_Usuario` (`balance-act`) | 21 | Código de salida `0`; 0 errores, 0 citas ni referencias indefinidas, 0 figuras faltantes, 0 caracteres faltantes, 0 cajas *Overfull*. Portada (`Diciembre -- 2026`), versión `0.1.2` en el texto e instaladores, menú sin aviso de alcance no clínico y 26 figuras (fig-04, fig-05 y fig-06 actualizadas) revisados. |
+| Código Fuente | `Code` (`balance-act`) | 103 | Código de salida `0`; 0 errores, 0 referencias indefinidas, 0 caracteres faltantes, 0 cajas *Overfull*. Portada (`Diciembre -- 2026`), versión `0.1.2` en el texto, copia de `src/renderer/screens/MenuScreen.tsx` sincronizada byte a byte y listados de los 47 archivos funcionales revisados. |
 
-Nota: Las 26 capturas en `docs/capturas/` se revisaron visualmente (todas corresponden a v0.1.1, sin recortes ni errores) y coinciden con las figuras de Memoria y Manual. En la pasada de QA posterior se verificó la paridad estructural con la plantilla de referencia, se revalidaron las 3 fuentes bibliográficas en Europe PMC (`verificacion-referencias.md`), se revisaron visualmente todas las páginas de los tres PDF (`28`, `21` y `103`) tras corregir textos y detalles de formato, y se recompilaron con 0 errores y 0 advertencias. Los tres PDF compilados y los dos instaladores `.exe` se copiaron a `C:\Users\dyfer\Downloads\entrega\balance-act\`.
+Nota: Se actualizaron los tres submódulos a `v0.1.2` eliminando las menciones y capturas del aviso de alcance no clínico en el menú principal. La entrega anterior (`v0.1.1`) se archivó en `C:\Users\dyfer\Downloads\entrega\_archivo\balance-act-0.1.1\` y los tres PDF compilados junto con los dos instaladores `.exe` de `v0.1.2` se dejaron en `C:\Users\dyfer\Downloads\entrega\balance-act\`.
