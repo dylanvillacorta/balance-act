@@ -1,6 +1,6 @@
 {
   "name": "balance-act",
-  "version": "0.1.3",
+  "version": "0.1.4",
   "description": "BalanceAct — Aplicación educativa para entrenar la toma de decisiones y la organización del tiempo personal",
   "type": "module",
   "main": "dist-electron/electron/main.js",
