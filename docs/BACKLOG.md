@@ -1,7 +1,7 @@
 # Backlog — BalanceAct
 
 Un solo sprint. Cada ítem se marca `[x]` en la misma rama que lo integra a `develop`. Con todos los ítems completados se
-prepara el release sin preguntar ([`AGENTS.md`](../AGENTS.md) §3); solo su publicación espera aprobación (G1).
+prepara el release sin preguntar (reglas globales de `agent-rules`, §3); solo su publicación espera aprobación (G1).
 
 Fuente funcional y técnica: [`docs/SPECIFICATION.md`](SPECIFICATION.md). Ante una duda de flujo, manda el
 [wireframe](wireframe/wireframe-balanceact.html) salvo donde el diseño oficial lo cambia.
