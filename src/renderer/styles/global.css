@@ -131,14 +131,12 @@ h1[tabindex='-1']:focus {
 }
 
 .brand-header-logo {
-  width: calc(188 * var(--u));
+  width: calc(161 * var(--u));
   height: auto;
   display: block;
   user-select: none;
-  margin-top: calc(-22 * var(--u));
-  margin-bottom: calc(-34 * var(--u));
-  position: relative;
-  z-index: 1;
+  margin-top: calc(5 * var(--u));
+  margin-bottom: calc(13.6 * var(--u));
 }
 
 .screen-content {
