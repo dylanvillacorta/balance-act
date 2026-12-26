@@ -56,3 +56,12 @@ Las olas se ejecutan en orden. Los ítems de una misma ola pueden ir en paralelo
 - [x] **B8 · QA integral.** Recorrer los criterios de aceptación del parágrafo 14 sobre la app empaquetada en los tres
   escenarios de datos, compararla con `docs/diseno/` y corregir.
   *Acepta:* todos los criterios cumplidos con evidencia.
+
+---
+
+## Correcciones → v0.1.5
+
+- [ ] **C1 · Isologo sin picos.** Frontera: `src/renderer/assets/brand/`, `ScreenHeader.tsx`, `SplashScreen.tsx`, las
+  reglas `.brand-header-logo` y `.splash-logo` de los estilos, `tests/renderer/` y `docs/capturas/`.
+  *Acepta:* se cumple la sección Isologo de [`docs/diseno/README.md`](diseno/README.md#isologo) en `SPLASH` y en todos los
+  encabezados, también con texto grande y alto contraste; `logo.png` y `logo-header.png` ya no existen ni se referencian.

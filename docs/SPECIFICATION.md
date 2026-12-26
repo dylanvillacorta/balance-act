@@ -468,3 +468,4 @@ Decisiones tomadas sin consulta, con la opción más conservadora y pedagógicam
 16. **Botón de cierre en semana 16 (`Continuar`):** en la captura `20.png` el diseño dice `Siguiente semestre`; se usa `Continuar` hacia `POST` por claridad.
 17. **Alto contraste:** el diseñador no lo definió; se deriva de la paleta oficial con contraste AA o mejor.
 18. **Sin aviso de alcance en `MENU`:** el aviso no clínico (`Herramienta de entrenamiento y reflexión...`) se eliminó de la pantalla `MENU` por pedido del usuario.
+19. **Isologo sin picos:** por pedido del usuario se corrigen los picos del contorno de `BalanceAct` que traen las capturas de Figma; reglas en [`docs/diseno/README.md`](diseno/README.md#isologo). Se conservan las esquinas rectas del diseño en lugar de redondearlas.
