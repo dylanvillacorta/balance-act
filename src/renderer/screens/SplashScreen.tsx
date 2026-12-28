@@ -1,5 +1,5 @@
 import React from 'react';
-import logoUrl from '../assets/brand/logo.png';
+import logoUrl from '../assets/brand/logo.svg';
 
 export function SplashScreen(): React.ReactElement {
   return (

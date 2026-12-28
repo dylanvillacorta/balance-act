@@ -62,11 +62,33 @@ Referencia visual aprobada proveniente del tablero de Figma **BalanceAct** (24 p
 
 - **Principal:** `Poppins` (`400` Regular y `700` Bold), incluida localmente en `src/renderer/assets/fonts/` bajo licencia OFL (`Poppins-OFL.txt`).
 
+## Isologo
+
+Las capturas de Figma muestran picos en el contorno beige de `BalanceAct`. Son un defecto de exportación, no parte de la
+marca: el contorno es un trazo con uniones en punta sin límite, y los ángulos agudos de la `a` y la `A` se prolongan. En
+el encabezado se ven más porque el trazo conserva el grosor de `SPLASH` con una letra casi tres veces menor. En este
+punto esta sección manda sobre las capturas `01.png` a `24.png`.
+
+- **Un solo archivo:** `src/renderer/assets/brand/logo.svg`. `SPLASH` y todos los encabezados muestran ese archivo a
+  distinto tamaño, siempre con su proporción original; el contorno escala junto con las letras.
+- **Texto:** `BalanceAct` en `Poppins` Bold, `#16233F`, convertido a trazados (sin depender de una fuente instalada),
+  con la posición y el tamaño relativos de `01.png`.
+- **Contorno:** `#E8DCC4`, con el grosor de `01.png` (unos 28 px alrededor de letras de 75 px de alto de mayúscula).
+  Conserva la silueta escalonada que sigue a las letras y sus esquinas rectas, pero ninguna unión se prolonga en punta:
+  sin picos sobre la `A`, ni sobre o bajo las `a`, ni a la izquierda. Los huecos interiores de las letras quedan
+  rellenos de beige, sin grietas.
+- **Fichas:** las tres de `01.png`, con su posición, inclinación, orden, colores e íconos, detrás del contorno. Llegan
+  enteras hasta el contorno, sin muescas donde antes había picos. Los íconos se toman de los recursos oficiales
+  (`01.png` o `build/icon.png`), sin redibujarlos con otro estilo.
+- **Fondo:** transparente y sin halos ni restos de recorte.
+- **Encabezado:** el texto del isologo mantiene un tamaño similar al anterior (unos `147` unidades `--u` de ancho) y el
+  isologo completo cabe dentro del encabezado, sin tapar la línea inferior ni cambiar la altura del encabezado.
+- **Fuera de alcance:** el isotipo (`build/icon.png` y `build/icon.ico`) es correcto y no cambia.
+
 ## Recursos gráficos
 
 - `src/renderer/assets/brand/`: recursos en PNG con fondo transparente recortados de las capturas oficiales (`01.png` y `02.png`):
-  - `logo.png`: logotipo completo (tres fichas más `BalanceAct` sobre su forma beige `#E8DCC4`).
-  - `logo-header.png`: marca pequeña del encabezado (`BalanceAct` sobre su forma beige).
+  - `logo.svg`: isologo completo (tres fichas más `BalanceAct` sobre su contorno beige `#E8DCC4`), único para `SPLASH` y encabezados. Se rige por la sección [Isologo](#isologo).
   - `tile-estudios.png`, `tile-amigos.png`, `tile-descanso.png`: fichas de las tres áreas recortadas en su porción visible.
-  - Los SVG vectoriales (logotipo, fichas e íconos de área) quedan pendientes de entrega del diseñador o de exportación desde Figma cuando la API lo permita.
+  - Los SVG vectoriales oficiales (fichas e íconos de área) quedan pendientes de entrega del diseñador o de exportación desde Figma cuando la API lo permita.
 - `build/icon.png` y `build/icon.ico`: ícono oficial de la aplicación (`512×512` e `.ico` multitamaño `16`–`256`) compuesto a partir de las tres fichas recortadas sobre fondo transparente.
