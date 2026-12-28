@@ -404,7 +404,8 @@ Scripts en `package.json`:
 | `build` | Compila renderer, main y preload |
 | `pack` | Compila y genera el paquete sin instalador (`electron-builder --dir`) |
 | `dist` | Compila y genera los instaladores NSIS y portable en `release/` |
-| `docs:screenshots` | Genera capturas programáticas en `docs/capturas/` |
+| `docs:screenshots` | Genera capturas programáticas en `docs/capturas/` y el logo de portada `docs/diseno/logo-portada.png` |
+| `check:brand` | Comprueba que el isologo y el isotipo sean los aprobados en la app y en los documentos de cliente ([reglas](diseno/README.md#control-del-isologo)); con `--release`, también en la app empaquetada |
 
 ---
 

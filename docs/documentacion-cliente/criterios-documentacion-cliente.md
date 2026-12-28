@@ -339,7 +339,7 @@ La carátula tiene cinco elementos, en este orden:
 1. Tipo de documento, en negrita: «Memoria Descriptiva», «Manual de Usuario» o «Código Fuente» (macro `\TipoDocumento`).
 2. «Software Educativo», en negrita. Es fijo para este cliente.
 3. Nombre del software, grande y en negrita (macro `\NombreSoftware`).
-4. Logotipo (`img/logo-portada.png`), centrado.
+4. Logotipo (`img/logo-portada.png`), centrado. Es una copia idéntica de `docs/diseno/logo-portada.png`; nunca un recorte de Figma ni de una captura.
 5. Mes y año de generación, en negrita, con la forma «Mes -- AAAA» (macro `\MesAnioDoc`), por ejemplo «Noviembre -- 2026».
 
 Plantilla (sustituir solo los marcadores entre corchetes):

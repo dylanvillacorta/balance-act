@@ -37,6 +37,7 @@ inventa. Los textos y efectos de las cartas son contenido del equipo de programa
 | Código | `pnpm typecheck` · `pnpm test` · `pnpm build`, y la app abre sin errores en la consola de Electron. |
 | Persistencia o flujo de usuario | Además, probar con una carpeta de datos temporal (nunca `%LOCALAPPDATA%\BalanceAct` real): (1) desde cero, (2) con datos previos, (3) reingresando con el mismo perfil. |
 | Interfaz | Además, regenerar las capturas con `pnpm docs:screenshots` (perfil temporal) y revisarlas. |
+| Marca, capturas o documentos de cliente | Además, `pnpm check:brand` en verde ([Control del isologo](docs/diseno/README.md#control-del-isologo)). |
 | Contenido de cartas | Además, la prueba de validación del mazo en verde (cantidad, identificadores únicos y rangos de efectos). |
 | Solo documentación | Todo enlace relativo apunta a un archivo existente. |
 
@@ -44,6 +45,8 @@ inventa. Los textos y efectos de las cartas son contenido del equipo de programa
 
 - Versión en `package.json`. Artefactos con `pnpm dist` en `release/`: instalador por usuario (sin administrador) y
   portable, ambos compartiendo la carpeta de datos.
+- Antes de la Puerta de producción: `pnpm check:brand --release` en verde, con los submódulos de `docs/documentacion-cliente/`
+  actualizados a la versión que se publica. Su resultado se incluye en el mensaje de la puerta.
 - Notas del release en español, orientadas al usuario final.
 - En la Puerta de producción, `Artefactos:` lista las rutas de ambos `.exe` en el worktree de release, y
   `gh release create` adjunta esos dos archivos.
