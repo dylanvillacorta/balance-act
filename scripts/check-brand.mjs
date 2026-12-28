@@ -11,9 +11,29 @@ const ROOT_DEFAULT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), 
 
 export const APPROVED_HASHES = {
   logoSvgLf: 'd637e536392f391b1eb67c0f8c0caf3b6229f3d4cdfe0cef82db138fc37f9b10',
+  logoPortadaPng: '30097e02c9a77ff1b89eab19ca133794f25fc9388b0ba45fcb16151536619b45',
   iconPng: '973cb87f2cfe9447d5206385ea19834d76599675a2bf1bec43da92e6e4532bb5',
   iconIco: 'f84a44f2742192e58d73cbfe2eed26b9f5f6856ca511aa80c0efc80428adbb55',
 };
+
+export const IMAGE_EXTENSIONS = [
+  '.svg',
+  '.png',
+  '.jpg',
+  '.jpeg',
+  '.gif',
+  '.webp',
+  '.avif',
+  '.bmp',
+  '.ico',
+];
+
+export const ALLOWED_SRC_IMAGES = [
+  'src/renderer/assets/brand/logo.svg',
+  'src/renderer/assets/brand/tile-amigos.png',
+  'src/renderer/assets/brand/tile-descanso.png',
+  'src/renderer/assets/brand/tile-estudios.png',
+];
 
 export const DOC_SUBMODULES = ['Memoria_Descriptiva', 'Manual_de_Usuario', 'Code'];
 
@@ -75,13 +95,19 @@ export function isLogoFileName(relOrBasePath) {
   return /(^|[-_])(logo|isologo)/i.test(base);
 }
 
+export function isImageFileName(relOrBasePath) {
+  const base = path.basename(relOrBasePath).toLowerCase();
+  return IMAGE_EXTENSIONS.some((ext) => base.endsWith(ext));
+}
+
 /**
- * Punto 1: Huellas SHA-256 de logo.svg (LF), build/icon.png y build/icon.ico.
+ * Punto 1: Huellas SHA-256 de logo.svg (LF), docs/diseno/logo-portada.png, build/icon.png y build/icon.ico.
  */
 export function checkApprovedHashes(rootDir = ROOT_DEFAULT, expected = APPROVED_HASHES) {
   const errors = [];
   const checks = [
     { rel: 'src/renderer/assets/brand/logo.svg', expectedHash: expected.logoSvgLf, isSvg: true },
+    { rel: 'docs/diseno/logo-portada.png', expectedHash: expected.logoPortadaPng, isSvg: false },
     { rel: 'build/icon.png', expectedHash: expected.iconPng, isSvg: false },
     { rel: 'build/icon.ico', expectedHash: expected.iconIco, isSvg: false },
   ];
@@ -186,8 +212,8 @@ export function checkSvgIntegrity(svgContent, label = 'src/renderer/assets/brand
         errors.push(`[svg] ${label} <${tagName}> usa stroke-linejoin="miter" sin stroke-miterlimit seguro (máx. 2).`);
       } else {
         const miterVal = Number(miterMatch[1]);
-        if (!Number.isFinite(miterVal) || miterVal > 2) {
-          errors.push(`[svg] ${label} <${tagName}> tiene stroke-miterlimit=${miterMatch[1]} (> 2), puede formar picos.`);
+        if (!Number.isFinite(miterVal) || miterVal < 1 || miterVal > 2) {
+          errors.push(`[svg] ${label} <${tagName}> tiene stroke-miterlimit=${miterMatch[1]} (debe estar entre 1 y 2), puede formar picos.`);
         }
       }
     } else if (join !== 'round' && join !== 'bevel') {
@@ -208,7 +234,7 @@ export function checkSvgFile(rootDir = ROOT_DEFAULT) {
 }
 
 /**
- * Punto 3: No hay otro archivo de isologo en src/.
+ * Punto 3: Las únicas imágenes permitidas en src/ son logo.svg y las tres fichas tile-*.png.
  */
 export function checkSingleLogoInSrc(rootDir = ROOT_DEFAULT) {
   const srcDir = path.join(rootDir, 'src');
@@ -216,16 +242,17 @@ export function checkSingleLogoInSrc(rootDir = ROOT_DEFAULT) {
     return ['[src] No existe la carpeta src/.'];
   }
   const files = listFilesRecursive(srcDir, rootDir);
-  const logoFiles = files.filter((rel) => isLogoFileName(rel));
+  const imageFiles = files.filter((rel) => isImageFileName(rel));
+  const allowedSet = new Set(ALLOWED_SRC_IMAGES);
   const expected = 'src/renderer/assets/brand/logo.svg';
   const errors = [];
 
-  if (!logoFiles.includes(expected)) {
+  if (!imageFiles.includes(expected)) {
     errors.push(`[src] Falta el isologo único esperado: ${expected}`);
   }
-  for (const file of logoFiles) {
-    if (file !== expected) {
-      errors.push(`[src] Archivo de isologo duplicado o no permitido: ${file}`);
+  for (const file of imageFiles) {
+    if (!allowedSet.has(file)) {
+      errors.push(`[src] Imagen no permitida en src/: ${file}`);
     }
   }
 

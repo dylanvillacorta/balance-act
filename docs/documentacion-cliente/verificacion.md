@@ -10,10 +10,10 @@ Comandos ejecutados sobre el árbol de trabajo (`0.1.5`):
 | :--- | :--- | :--- | :--- |
 | Instalación de dependencias | `pnpm install --frozen-lockfile` | Correcto (código de salida `0`) | 394 paquetes verificados sin cambios en `pnpm-lock.yaml`. |
 | Tipos TypeScript | `pnpm typecheck` | Correcto (código de salida `0`) | `tsc --noEmit` y `tsc -p tsconfig.electron.json --noEmit` sin errores. |
-| Pruebas automatizadas | `pnpm test` | Correcto (código de salida `0`) | Vitest v2.1.9 (`vitest run`): **14 archivos de prueba aprobados (14/14)** y **134 pruebas aprobadas (134/134)**. Incluye `tests/renderer/checkBrand.test.ts` (6 pruebas). |
+| Pruebas automatizadas | `pnpm test` | Correcto (código de salida `0`) | Vitest v2.1.9 (`vitest run`): **14 archivos de prueba aprobados (14/14)** y **138 pruebas aprobadas (138/138)**. Incluye `tests/renderer/checkBrand.test.ts` (10 pruebas). |
 | Compilación de producción | `pnpm build` | Correcto (código de salida `0`) | Vite v5.4.21 generó `dist/` (73 módulos transformados, `logo-*.svg` de 47.72 kB), `dist-electron/electron/preload.js` (2 módulos transformados) y `dist-electron/package.json`. |
 | Empaquetado sin instalador | `pnpm run pack` | Correcto (código de salida `0`) | Generado `release/win-unpacked` con `resources/app.asar`. |
-| Control del isologo | `pnpm check:brand` | Correcto (código de salida `0`) | `Control del isologo: OK` (huellas SHA-256, integridad SVG sin picos ni recursos externos, isologo único en `src/`, portada, 26 figuras y código en los tres submódulos). |
+| Control del isologo | `pnpm check:brand` | Correcto (código de salida `0`) | `Control del isologo: OK` (huellas SHA-256 incluyendo `docs/diseno/logo-portada.png`, integridad SVG sin picos ni recursos externos, imágenes permitidas en `src/`, portada, 26 figuras y código en los tres submódulos). |
 | Control del isologo (release) | `pnpm check:brand --release` | Correcto (código de salida `0`) | `Control del isologo (--release): OK` (submódulos obligatorios y verificación del único `logo-*.svg` dentro de `release/win-unpacked/resources/app.asar`). |
 
 ## 2. Ajuste de documentos a la plantilla (v0.1.5)
