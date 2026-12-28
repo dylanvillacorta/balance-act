@@ -85,6 +85,26 @@ punto esta sección manda sobre las capturas `01.png` a `24.png`.
   isologo completo cabe dentro del encabezado, sin tapar la línea inferior ni cambiar la altura del encabezado.
 - **Fuera de alcance:** el isotipo (`build/icon.png` y `build/icon.ico`) es correcto y no cambia.
 
+### Control del isologo
+
+- **Fuente única:** todo isologo que se entregue (app, capturas, documentos de cliente) sale de `logo.svg`. Está prohibido
+  recortarlo de las capturas de Figma, que conservan los picos, o de cualquier otra imagen.
+- **Portada de los documentos:** `docs/diseno/logo-portada.png` se genera desde `logo.svg` con `pnpm docs:screenshots`, con
+  fondo transparente, la proporción original y al menos 1500 px de ancho. Los tres documentos usan una copia idéntica.
+- **Cambios de marca:** el isologo y el isotipo aprobados quedan registrados por su huella (SHA-256, sin depender del tipo
+  de salto de línea en el SVG). Cambiarlos exige mostrar la imagen al usuario, obtener su aprobación y actualizar la
+  huella en el mismo commit.
+- **`pnpm check:brand`** comprueba, sin modificar nada, y termina con error indicando cada archivo que falle:
+  1. `logo.svg`, `build/icon.png` y `build/icon.ico` coinciden con las huellas aprobadas.
+  2. En `logo.svg` ninguna unión del contorno puede formar picos, y no hay imágenes, fuentes ni archivos externos.
+  3. No hay otro archivo de isologo en `src/`.
+  4. En los documentos de cliente, `img/logo-portada.png` es idéntico a `docs/diseno/logo-portada.png`; cada figura
+     `fig-NN-*.png` es idéntica a su captura de `docs/capturas/`; y el código que transcriben es igual al del repositorio.
+     Si los submódulos no están descargados, avisa y omite este punto.
+- **`pnpm check:brand --release`** exige además los submódulos descargados y comprueba que la app empaquetada en
+  `release/win-unpacked` contiene como único isologo el aprobado. Es obligatorio antes de la Puerta de producción.
+- Los puntos 1 a 3 también corren dentro de `pnpm test`.
+
 ## Recursos gráficos
 
 - `src/renderer/assets/brand/`: recursos en PNG con fondo transparente recortados de las capturas oficiales (`01.png` y `02.png`):

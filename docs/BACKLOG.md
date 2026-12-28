@@ -65,3 +65,10 @@ Las olas se ejecutan en orden. Los ítems de una misma ola pueden ir en paralelo
   reglas `.brand-header-logo` y `.splash-logo` de los estilos, `tests/renderer/` y `docs/capturas/`.
   *Acepta:* se cumple la sección Isologo de [`docs/diseno/README.md`](diseno/README.md#isologo) en `SPLASH` y en todos los
   encabezados, también con texto grande y alto contraste; `logo.png` y `logo-header.png` ya no existen ni se referencian.
+- [ ] **C2 · Control del isologo.** Frontera: `scripts/`, `package.json` (solo el script `check:brand`), `tests/`,
+  `docs/diseno/logo-portada.png`.
+  *Acepta:* se cumple la sección Control del isologo de [`docs/diseno/README.md`](diseno/README.md#control-del-isologo);
+  las pruebas demuestran que un isologo con picos, distinto del aprobado o duplicado hace fallar el control.
+- [ ] **C3 · Documentos de cliente al día (v0.1.5).** Frontera: `docs/documentacion-cliente/` (submódulos, rama `balance-act`).
+  *Acepta:* los tres documentos llevan el logo de portada, las figuras, el código y la versión `0.1.5`; compilan sin
+  errores, la portada se revisó en el PDF, `verificacion.md` está actualizado y `pnpm check:brand` termina en verde.
