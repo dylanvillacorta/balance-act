@@ -95,9 +95,10 @@ punto esta sección manda sobre las capturas `01.png` a `24.png`.
   de salto de línea en el SVG). Cambiarlos exige mostrar la imagen al usuario, obtener su aprobación y actualizar la
   huella en el mismo commit.
 - **`pnpm check:brand`** comprueba, sin modificar nada, y termina con error indicando cada archivo que falle:
-  1. `logo.svg`, `build/icon.png` y `build/icon.ico` coinciden con las huellas aprobadas.
+  1. `logo.svg`, `docs/diseno/logo-portada.png`, `build/icon.png` y `build/icon.ico` coinciden con las huellas aprobadas.
   2. En `logo.svg` ninguna unión del contorno puede formar picos, y no hay imágenes, fuentes ni archivos externos.
-  3. No hay otro archivo de isologo en `src/`.
+  3. Las únicas imágenes en `src/` son `logo.svg` y las tres fichas `tile-*.png`, sin importar cómo se llame el archivo.
+     Agregar otra imagen exige sumarla a esa lista en el mismo commit.
   4. En los documentos de cliente, `img/logo-portada.png` es idéntico a `docs/diseno/logo-portada.png`; cada figura
      `fig-NN-*.png` es idéntica a su captura de `docs/capturas/`; y el código que transcriben es igual al del repositorio.
      Si los submódulos no están descargados, avisa y omite este punto.
