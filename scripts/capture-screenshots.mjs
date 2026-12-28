@@ -91,5 +91,26 @@ child.on('exit', (code) => {
   if (timedOut) {
     process.exit(1);
   }
-  process.exit(code ?? 1);
+  if ((code ?? 1) !== 0) {
+    process.exit(code ?? 1);
+  }
+  // Genera también el logo de portada docs/diseno/logo-portada.png desde logo.svg.
+  const portadaChild = spawn(
+    electronPath,
+    [path.join(root, 'scripts', 'generate-logo-portada-main.cjs')],
+    {
+      stdio: 'inherit',
+      env: {
+        ...process.env,
+        BALANCEACT_DATA_DIR: path.join(os.tmpdir(), 'balanceact-portada-unused'),
+      },
+    },
+  );
+  portadaChild.on('error', (err) => {
+    console.error('Error al generar logo-portada.png:', err);
+    process.exit(1);
+  });
+  portadaChild.on('exit', (portadaCode) => {
+    process.exit(portadaCode ?? 1);
+  });
 });

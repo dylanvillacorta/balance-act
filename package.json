@@ -15,7 +15,8 @@
     "build": "tsc --noEmit && vite build && tsc -p tsconfig.electron.json && vite build -c vite.preload.config.ts && node -e \"import('fs').then(fs => fs.writeFileSync('dist-electron/package.json', JSON.stringify({type:'commonjs'})))\"",
     "pack": "pnpm run build && electron-builder --dir",
     "dist": "pnpm run build && electron-builder",
-    "docs:screenshots": "node scripts/capture-screenshots.mjs"
+    "docs:screenshots": "node scripts/capture-screenshots.mjs",
+    "check:brand": "node scripts/check-brand.mjs"
   },
   "dependencies": {
     "react": "^18.3.1",
